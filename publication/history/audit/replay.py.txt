@@ -1,0 +1,79 @@
+"""Replay frozen models only. Arguments: Claude artifact, earlier work root, native build, audit results directory."""
+from pathlib import Path
+import sys, numpy as np, pandas as pd, subprocess as sp, hashlib, io, os
+A,W,B,O=map(lambda p:Path(p).resolve(),sys.argv[1:5])
+O.mkdir(parents=True,exist_ok=True)
+I=W/'ccd-p2/data/input.bin'
+C=pd.read_csv(W/'ccd-ml/data/cohort.csv.gz',keep_default_na=False)
+model=A/'models/lite/F6r-dagger-d6.flat'
+X=np.memmap(I,dtype='<f8',mode='r').reshape(-1,28)
+assert all(hashlib.sha256(X[r.row,:24].tobytes()).hexdigest()==r.sha256 for r in C.itertuples())
+assert not any(C.groupby(k).part.nunique().gt(1).any() for k in ['scene','row','id','sha256','geometry_group'])
+print('geometry hash matches / partition-overlapping signatures',len(C),0,flush=True)
+def path_for(tag,rows):
+    path=O/(tag+'.ids');path.write_text(''.join(f'{k}\n' for k in rows));return path
+def cmd(binary,ids,mode,action,m):
+    return [str(B/binary),str(I),str(ids),str(mode),action,str(m),'1']
+out=sp.check_output(cmd('normal',path_for('all',C.row),30,'verify','-'),text=True)
+print('B5 versus fast teacher queries, splits, mismatch queries',out.strip(),flush=True)
+def cls(x,m,b,tree):
+    F,T,V=tree
+    j=np.zeros(len(b),dtype=int)
+    for _ in range(int(np.log2(len(V)))): j=2*j+1+(x[np.arange(len(b)),F[j]]>T[j])
+    v=V[j-len(F)];pred=b.copy()
+    for a in range(3):
+        use=((m>>a)&1).astype(bool)&(v[:,a]>v[np.arange(len(b)),pred]);pred[use]=a
+    return pred
+def load(p):
+    lines=p.read_text().splitlines();n=2**int(lines[0])-1
+    ff=np.array([l.split() for l in lines[1:1+n]],float)
+    return ff[:,0].astype(int),ff[:,1],np.array([l.split() for l in lines[1+n:]],float)
+for part in ['valid','test']:
+    z=C[C.part==part]
+    rows=path_for(part,z.row)
+    ref=pd.read_csv(A/f'results/e6-{part}-detail.csv.gz',float_precision='round_trip')
+    cols=ref.columns.drop('method')
+    for method in ref.method.unique():
+        mode={'B6':6,'B5-exact-teacher':30,'smear-B3':3}.get(method,35)
+        m=A/'models'/method.split(':')[-1] if mode==35 else '-'
+        d=pd.read_csv(io.BytesIO(sp.check_output(cmd('observe',rows,mode,'detail',m))),float_precision='round_trip')
+        r=ref[ref.method==method].set_index('row').sort_index()
+        d=d.set_index('row').sort_index()
+        pd.testing.assert_frame_equal(d,r[d.columns],check_dtype=False,check_exact=True)
+        print('exact detail fields matched',part,method,len(d),len(d.columns),flush=True)
+    if part=='test':
+        p=sp.Popen(cmd('normal',rows,35,'trace',model),stdout=sp.PIPE,text=True);next(p.stdout)
+        from collections import Counter
+        counts=Counter()
+        for line in p.stdout:
+            row,step,base,mask,teacher,choice,_=line.split(',',6)
+            counts[(int(row),base,teacher,choice)]+=1
+        assert p.wait()==0
+        data=pd.DataFrame([(*k,n) for k,n in counts.items()],columns=['row','base','teacher','choice','count'])
+        data.to_csv(O/'native-test-agreement.csv.gz',index=False)
+        data=data.merge(z[['row','scene']],on='row')
+        for sc,g in [('all',data),*data.groupby('scene')]:
+            print('native learner-trajectory agreement',sc,int(g.loc[g.teacher==g.choice,'count'].sum()),int(g['count'].sum()),flush=True)
+        continue
+    rng=np.random.default_rng(12)
+    selected=[]
+    for sc,g in z.groupby('scene'):
+        split=g.loc[g.splits>0,'row'].values
+        selected+=sorted(rng.choice(split,min(600,len(split)),replace=False).tolist())
+    p=sp.Popen(cmd('normal',path_for('valid-teacher',selected),30,'trace','-'),stdout=sp.PIPE,text=True)
+    fields=p.stdout.readline().strip().split(',')
+    import itertools
+    samples=[]
+    for _,lines in itertools.groupby(p.stdout,lambda l:l.partition(',')[0]):
+        lines=list(lines)
+        ix=np.sort(rng.choice(len(lines),400,replace=False)) if len(lines)>400 else range(len(lines))
+        samples.extend(lines[i] for i in ix)
+    assert p.wait()==0
+    d=pd.read_csv(io.StringIO(','.join(fields)+'\n'+''.join(samples)),float_precision='round_trip')
+    rowsout=[]
+    for name in ['F6-round0-d6.flat','F6r-dagger-d6.flat']:
+        pred=cls(d[[f'f{i}' for i in range(13)]].values,d['mask'].values,d.base.values,load(A/'models/lite'/name))
+        match=pred==d.teacher
+        print('validation teacher trajectory',name,'matches/states',match.sum(),len(match),'sampled queries/states-bearing',len(selected),d.row.nunique(),flush=True)
+        rowsout.append(dict(model=name,states=len(match),matches=match.sum(),devs=(d.teacher!=d.base).sum(),correct_devs=(match&(d.teacher!=d.base)).sum(),false_devs=((pred!=d.base)&~match).sum()))
+    pd.DataFrame(rowsout).to_csv(O/'native-validation-agreement.csv',index=False)

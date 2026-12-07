@@ -1,0 +1,62 @@
+"""Stream the public NYU VF archives and keep only the query rows, labels and WXF roots named by
+ccd-ml/data/splits.csv.gz. Archives are never written to disk. Each archive's SHA-256 is computed on the
+fly and compared with kit/provenance/pinned_archives.csv."""
+import csv, gzip, hashlib, io, json, re, subprocess, sys, tarfile, threading
+from pathlib import Path
+from urllib.parse import quote
+SRC=Path(sys.argv[1]); OUT=Path(sys.argv[2]); scenes=sys.argv[3:]
+ARCH={"armadillo-rollers":(3,"armadillo-rollers"),"cloth-ball":(4,"cloth-ball"),"cloth-funnel":(5,"cloth-funnel"),
+      "n-body-simulation":(6,"n-body-simulation"),"rod-twist":(7,"rod-twist-boxes+queries+mma_bool+roots"),
+      "puffer-ball":(8,"puffer-ball-boxes+queries+mma_bool+roots")}
+pinned={r['scene']:r for r in csv.DictReader(open(SRC/'kit/provenance/pinned_archives.csv'))}
+need={}
+for r in csv.DictReader(gzip.open(SRC/'ccd-ml/data/splits.csv.gz','rt')):
+    if r['source']=='nyu':
+        s,f,j=r['id'].split('/'); need.setdefault(s,{}).setdefault(int(f),set()).add(int(j))
+class Tee(io.RawIOBase):
+    def __init__(s,f): s.f=f; s.h=hashlib.sha256(); s.n=0
+    def readable(s): return True
+    def readinto(s,b):
+        d=s.f.read(len(b)); s.h.update(d); s.n+=len(d); b[:len(d)]=d; return len(d)
+def run(scene):
+    i,stem=ARCH[scene]; url=f"https://archive.nyu.edu/bitstream/2451/74508/{i}/{quote(stem)}.tar.gz"
+    frames=need[scene]; dst=OUT/scene; dst.mkdir(parents=True,exist_ok=True)
+    curl=subprocess.Popen(['curl','-fLsS','--retry','3',url],stdout=subprocess.PIPE)
+    tee=Tee(curl.stdout); gz=subprocess.Popen(['gzip','-dc'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+    def pump():
+        while True:
+            d=tee.read(1<<20)
+            if not d: break
+            gz.stdin.write(d)
+        gz.stdin.close()
+    t=threading.Thread(target=pump); t.start()
+    queries={}; labels={}; roots={}
+    with tarfile.open(fileobj=gz.stdout,mode='r|',bufsize=1<<20) as tar:
+        for m in tar:
+            if not m.isfile(): continue
+            p=Path(m.name)
+            if (mm:=re.fullmatch(r'(\d+)vf_mma_bool.json',p.name)) and p.parent.name=='mma_bool' and int(mm[1]) in frames:
+                labels[int(mm[1])]=json.loads(tar.extractfile(m).read())
+            elif (mm:=re.fullmatch(r'(\d+)vf.csv',p.name)) and p.parent.name=='queries' and int(mm[1]) in frames:
+                f=int(mm[1]); lines=tar.extractfile(m).read().splitlines()
+                queries[f]={j:[l.decode() for l in lines[8*j:8*j+8]] for j in frames[f]}
+            elif (mm:=re.fullmatch(r'(\d+)vf_roots.tar(?:.gz)?',p.name)) and p.parent.name=='roots' and int(mm[1]) in frames:
+                f=int(mm[1]); data=tar.extractfile(m).read()
+                if data:
+                    with tarfile.open(fileobj=io.BytesIO(data),mode='r:*') as inner:
+                        for it in inner:
+                            q=re.fullmatch(r'(\d+)vf_q(\d+)_roots.wxf',Path(it.name).name)
+                            if q and it.isfile() and int(q[2]) in frames[f]:
+                                (dst/'roots').mkdir(exist_ok=True)
+                                (dst/'roots'/Path(it.name).name).write_bytes(inner.extractfile(it).read())
+    gz.stdout.read(); gz.wait(); t.join(); curl.wait()
+    if curl.returncode or gz.returncode: raise RuntimeError(f'{scene}: download failed {curl.returncode} {gz.returncode}')
+    rows=[]
+    for f,js in frames.items():
+        for j in js: rows.append(dict(id=f'{scene}/{f}/{j}',label=int(labels[f][j]),lines='|'.join(queries[f][j])))
+    with open(dst/'rows.csv','w') as fh:
+        w=csv.DictWriter(fh,fieldnames=['id','label','lines']); w.writeheader(); w.writerows(rows)
+    res=dict(scene=scene,sha256=tee.h.hexdigest(),bytes=tee.n,pinned_ok=tee.h.hexdigest()==pinned[scene]['sha256'],rows=len(rows))
+    (dst/'archive.json').write_text(json.dumps(res)); print(res,flush=True)
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(3) as ex: list(ex.map(run,scenes))

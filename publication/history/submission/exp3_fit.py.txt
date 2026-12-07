@@ -1,0 +1,11 @@
+import sys;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from imitation import *
+from pathlib import Path
+W=Path('/home/user/ccd-final-ml');out=W/'models/round0';out.mkdir(parents=True,exist_ok=True)
+tr=load([W/'results/traces-teacher-train.csv.gz']);va=load([W/'results/traces-teacher-valid.csv.gz'])
+rows=[dict(fs='default',depth=0,**score(va,va.base.values))]
+for fs,k in FS.items():
+    for depth in [1,2,3,4,6,8]:
+        clf=fit(tr,k,depth);export(clf,out/f'{fs}-d{depth}.tree')
+        rows.append(dict(fs=fs,depth=depth,leaves=clf.get_n_leaves(),train_agree=score(tr,predict(clf,tr,k))['agree'],**score(va,predict(clf,va,k))))
+r=pd.DataFrame(rows);r.to_csv(W/'results/e3-offline-round0.csv',index=False);print(r.round(3).to_string())

@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Full reproduction of the final ML investigation from the public sources.
+# Usage: bash scripts/reproduce_all.sh /path/to/ccd-research-main   (the extracted Codex export; read-only use)
+# Needs: Linux x86-64 with AVX2, g++ (C++17), cmake >= 3.18, git, curl, gzip, taskset, Python 3.12+ with
+# numpy, pandas, scikit-learn, sympy, wolframclient (wolframclient: `pip install --only-binary :all: wolframclient`).
+# Network: archive.nyu.edu (2.32 GB streamed, not stored), github.com, gitlab.com (Eigen 3.4.0 tarball).
+set -euo pipefail
+SRC=$(realpath "${1:?pass the extracted ccd-research-main directory}")
+H=$(cd "$(dirname "$0")/.." && pwd); cd "$H"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p data/raw results logs tmp models deps
+# 1. Inputs: stream the six NYU archives (SHA-256 checked against kit/provenance/pinned_archives.csv) and keep only
+#    the 19,233 rows named by ccd-ml/data/splits.csv.gz; older scenes from Sample-Queries @a744562.
+python3 -I scripts/fetch_inputs.py "$SRC" data/raw armadillo-rollers cloth-ball cloth-funnel n-body-simulation puffer-ball rod-twist
+if [[ ! -d deps/Sample-Queries/.git ]]; then
+  git init -q deps/Sample-Queries; git -C deps/Sample-Queries remote add origin https://github.com/Continuous-Collision-Detection/Sample-Queries
+  git -C deps/Sample-Queries fetch -q --depth=1 origin a744562c7a842e9eee033fcea290e75a4a8e7b4e; git -C deps/Sample-Queries checkout -q FETCH_HEAD
+fi
+python3 scripts/roots.py data/raw data/times_reference.csv
+python3 scripts/build_input.py "$SRC" "$H"          # asserts 0 SHA-256 mismatches over 19,233 rows
+python3 -c "import pandas as pd;c=pd.read_csv('data/cohort.csv.gz');open('data/all.ids','w').write(''.join(f'{r}\n' for r in c.row))"
+# 2. Isolated copy of Codex's Phase 2 + ML code, pinned dependencies, all native builds.
+mkdir -p ws; cp -a "$SRC/ccd-p2" "$SRC/ccd-ml" ws/ 2>/dev/null || true
+cp data/input.bin ws/ccd-p2/data/; cp data/cohort.csv.gz ws/ccd-ml/data/
+export WORKSPACE_DATA=$H/ws PHASE1_BUILD=$H/ws/ccd-p2/build/baseref
+bash ws/ccd-p2/scripts/bootstrap.sh; cmake --build ws/ccd-p2/build/baseref --target spdlog -j2
+bash ws/ccd-p2/scripts/build.sh; bash ws/ccd-p2/scripts/link.sh
+(cd ws/ccd-ml && bash scripts/build.sh && bash scripts/deep_build.sh && bash scripts/meta_build.sh)
+WS=$H/ws bash scripts/final_build.sh
+cp scripts/check_native.py ws/ccd-ml/scripts/zz_check_native.py; (cd ws/ccd-ml && python3 scripts/zz_check_native.py)
+ws/ccd-ml/build/final/normal data/input.bin data/all.ids 30 verify - 1   # fast teacher == B5 on every decision
+# 3. Experiments (diagnostics on train/valid; one final test run).
+python3 scripts/exp1_headroom.py 8
+python3 scripts/exp1b_tapecontrol.py 13
+python3 scripts/collect_traces.py train 30 - results/traces-teacher-train.csv.gz 600 400 11
+python3 scripts/collect_traces.py valid 30 - results/traces-teacher-valid.csv.gz 600 400 12
+python3 scripts/exp2_noise.py 7
+python3 scripts/exp3_fit.py
+python3 scripts/exp4_valid.py 7 round0/F13-d4,round0/F13-d6,round0/F13-d8,round0/F10-d8,round0/F7-d8 r0
+python3 scripts/exp5_dagger.py
+python3 -c "import sys;sys.path.insert(0,'scripts');from imitation import flatten;[flatten(f'models/{m}.tree',f'models/{m}.flat') for m in ['round0/F13-d6','round2/F13-d6','round2/F13-d8','round0/F13-d4']]"
+python3 scripts/exp6_detail.py valid round0/F13-d6,round2/F13-d6,round2/F13-d8
+python3 scripts/exp7_overhead.py 15 round0/F13-d6 r0d6
+python3 scripts/exp8_lite_fit.py
+for d in round0-d6 dagger-d6; do cp models/lite/F6-$d.flat models/lite/F6r-$d.flat; done
+python3 scripts/exp9_lite_valid.py 17
+python3 scripts/exp10_warm_train.py 9
+python3 scripts/exp11_select.py 15                  # writes models/selection.json (validation only)
+python3 scripts/exp6_detail.py valid lite/F6r-dagger-d6.flat,lite/F6-round0-d6.flat
+python3 scripts/exp12_test.py 15                    # the single held-out test evaluation
+python3 scripts/exp6_detail.py test lite/F6r-dagger-d6.flat

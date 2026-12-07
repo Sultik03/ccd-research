@@ -1,0 +1,60 @@
+geometry hash matches / partition-overlapping signatures 19233 0
+B5 versus fast teacher queries, splits, mismatch queries 19233,4330726,0
+exact detail fields matched valid B6 2849 11
+exact detail fields matched valid B5-exact-teacher 2849 11
+exact detail fields matched valid smear-B3 2849 11
+exact detail fields matched valid live:lite/F6r-dagger-d6.flat 2849 11
+exact detail fields matched valid live:lite/F6-round0-d6.flat 2849 11
+validation teacher trajectory F6-round0-d6.flat matches/states 93773 101816 sampled queries/states-bearing 971 971
+validation teacher trajectory F6r-dagger-d6.flat matches/states 93628 101816 sampled queries/states-bearing 971 971
+exact detail fields matched test B6 6144 11
+exact detail fields matched test B5-exact-teacher 6144 11
+exact detail fields matched test smear-B3 6144 11
+exact detail fields matched test live:lite/F6r-dagger-d6.flat 6144 11
+native learner-trajectory agreement all 1677059 1824380
+native learner-trajectory agreement golf-ball 1239 1445
+native learner-trajectory agreement puffer-ball 303747 333575
+native learner-trajectory agreement rod-twist 1372073 1489360
+finished 0
+finished 1
+finished 2
+finished 3
+finished 4
+finished 5
+finished 6
+finished 7
+finished 8
+
+g++: warning: AVX512PF support will be removed in GCC 15
+g++: warning: AVX512ER support will be removed in GCC 15
+cc1plus: warning: AVX512PF support will be removed in GCC 15
+cc1plus: warning: AVX512ER support will be removed in GCC 15
+g++: warning: AVX512PF support will be removed in GCC 15
+g++: warning: AVX512ER support will be removed in GCC 15
+cc1plus: warning: AVX512PF support will be removed in GCC 15
+cc1plus: warning: AVX512ER support will be removed in GCC 15
+finished matched 0
+finished matched 1
+finished matched 2
+finished matched 3
+finished matched 4
+finished matched 5
+finished matched 6
+finished matched 7
+
+g++: warning: AVX512PF support will be removed in GCC 15
+g++: warning: AVX512ER support will be removed in GCC 15
+cc1plus: warning: AVX512PF support will be removed in GCC 15
+cc1plus: warning: AVX512ER support will be removed in GCC 15
+g++: warning: AVX512PF support will be removed in GCC 15
+g++: warning: AVX512ER support will be removed in GCC 15
+cc1plus: warning: AVX512PF support will be removed in GCC 15
+cc1plus: warning: AVX512ER support will be removed in GCC 15
+g++: warning: AVX512PF support will be removed in GCC 15
+g++: warning: AVX512ER support will be removed in GCC 15
+cc1plus: warning: AVX512PF support will be removed in GCC 15
+cc1plus: warning: AVX512ER support will be removed in GCC 15
+3b47b960dce27feeb16b662d5622d274e5ad45fb3dfa8b4adffac59aeeca9dfa  /workspace/work/final-audit-check/ws/ccd-ml/build/final/normal
+13e2ed6e56acc11d5946f9edbc4b4ed2a182d9095a5935f7a0aa3a1d8e0ade0e  /workspace/work/final-audit-check/ws/ccd-ml/build/final/observe
+
+Exact rational t=0 contacts independently confirmed: 23

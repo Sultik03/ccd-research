@@ -1,0 +1,10 @@
+import sys;sys.path.insert(0,'scripts')
+from common import *
+import json
+cfg=json.loads((M/'selection.json').read_text());print(cfg)
+old=pd.read_csv(R/'test-detail.csv.gz',float_precision='round_trip')
+z=q[q.part=='test']
+for name,mode,model in [('B0',0,None),('B5',5,None),('B6',6,None),(cfg['tree'],8,M/(cfg['tree']+'.model'))]:
+    a=details(z,'chk',mode,model).set_index('row'); b=old[old.method==name].set_index('row').loc[a.index]
+    diff={c:int((a[c].astype(str)!=b[c].astype(str)).sum()) for c in ['hit','toi','tol','tests','splits','changed']}
+    print(name,len(a),diff)

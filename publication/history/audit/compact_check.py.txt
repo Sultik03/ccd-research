@@ -1,0 +1,13 @@
+"""Review headline timing, work and agreement without original geometries, solver, or private base repository."""
+from pathlib import Path
+import sys,pandas as pd,numpy as np
+A,P=map(Path,sys.argv[1:3]);e=A/'results'
+for label,path in [('submitted',e/'e12-test-times.csv'),('independent',P/'replication-times.csv')]:
+    t=pd.read_csv(path);t=t[t['round']>0].copy();t['sub']=t.scene.str.split('|').str[-1];t['time']=t.ns/t.loops
+    s=next(m for m in t.method.unique() if m.startswith('selected'))
+    for sub,g in t.groupby('sub'):
+        w=g.groupby(['round','method']).time.sum().unstack();r=w[s]/w.B6;print(label,sub,'rounds',len(r),'q25/median/q75',np.quantile(r,[.25,.5,.75]))
+d=pd.read_csv(e/'e6-test-detail.csv.gz');n=d.groupby('method').tests.sum();s=next(k for k in n.index if k.startswith('live:'))
+print('full tests',n.to_dict(),'recovery',(n.B6-n[s])/(n.B6-n['B5-exact-teacher']))
+g=pd.read_csv(P/'native-test-agreement.csv.gz');print('learner path matches and total',g.loc[g.teacher==g.choice,'count'].sum(),g['count'].sum())
+print(pd.read_csv(P/'native-validation-agreement.csv').to_string(index=False))

@@ -1,0 +1,19 @@
+"""E10: choose the warm-up gate K (default rule for the first K splits) on TRAINING scenes only."""
+import sys,os;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+import timing
+from timing import *
+c=pd.read_csv(W/'data/cohort.csv.gz');tmp=W/'tmp';M=W/'models'
+groups={s:g.row.tolist() for s,g in c[(c.part=='train')&c.headroom_sample].groupby('scene')}
+Ks=[0,8,32,128];recs=[];rng=np.random.default_rng(4401)
+for rep in range(int(sys.argv[1])):
+    for scene,rows in groups.items():
+        p=panel(tmp/f'w-{scene}.ids',[rows[i] for i in rng.permutation(len(rows))])
+        jobs=[('B6',None)]+[(f'K{k}',k) for k in Ks];rng.shuffle(jobs)
+        for name,k in jobs:
+            env=dict(os.environ,FIN_WARM=str(k or 0))
+            cmd=['taskset','-c',CPU,str(BIN['final']),str(INP),str(p),'6' if k is None else '35','batch','-' if k is None else str(M/'lite/F6r-round0-d6.flat'),'3']
+            ns=int(subprocess.check_output(cmd,text=True,env=env).split(',')[0])
+            recs.append(dict(round=rep,scene=scene,method=name,ns=ns/3))
+t=pd.DataFrame(recs);t.to_csv(W/'results/e10-warm-train-times.csv',index=False);t=t[t['round']>0]
+a=t.groupby(['round','method']).ns.sum().unstack();print('pooled',a.div(a.B6,axis=0).median().round(3).to_dict())
+s=t.pivot_table(index=['scene','round'],columns='method',values='ns');print(s.div(s.B6,axis=0).groupby('scene').median().round(3))

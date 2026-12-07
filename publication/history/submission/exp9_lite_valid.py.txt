@@ -1,0 +1,18 @@
+"""E9: validation timing of lightweight (6-feature, branchless) trees vs the 13-feature tree. Selection input."""
+import sys;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from timing import *
+c=pd.read_csv(W/'data/cohort.csv.gz');tmp=W/'tmp';M=W/'models'
+groups={s:g.row.tolist() for s,g in c[c.part=='valid'].groupby('scene')}
+methods={'B6':('final',6,'-',()),'tape':('final',11,'-',()),
+ 'features-only:F6':('final',37,M/'lite/F6-round0-d6.flat',()),'features-only:F13':('final',37,M/'round0/F13-d6.flat',()),
+ 'tape+F6-flat':('final',36,M/'lite/F6-round0-d6.flat',()),
+ 'live:F13-round0-d6':('final',32,M/'round0/F13-d6.tree',()),
+ 'live:F6-round0-d6-flat':('final',35,M/'lite/F6-round0-d6.flat',()),'live:F6-round0-d6-tree':('final',32,M/'lite/F6-round0-d6.tree',()),
+ 'live:F6-dagger-d6-flat':('final',35,M/'lite/F6-dagger-d6.flat',()),'live:F6-round0-d8-flat':('final',35,M/'lite/F6-round0-d8.flat',()),
+ 'live:F6-round0-d4-flat':('final',35,M/'lite/F6-round0-d4.flat',())}
+t=batch(methods,groups,int(sys.argv[1]),3,8812,W/'results/e9-lite-valid-times.csv',tmp)
+t=t[t['round']>0].copy();t['time']=t.ns/t.loops;a=t.groupby(['round','method']).time.sum().unstack()
+dec=t[t.method=='tape'].groupby('round').tape_bytes.sum().iloc[0];q=a.div(a.B6,axis=0)
+r=pd.DataFrame({'median':q.median(),'q25':q.quantile(.25),'q75':q.quantile(.75),'ns_per_decision':((a.sub(a.B6,axis=0))/dec).median()})
+per=t.pivot_table(index=['scene','round'],columns='method',values='time');per=per.div(per.B6,axis=0).groupby('scene').median().T
+r=r.join(per);r.to_csv(W/'results/e9-lite-valid-summary.csv');print(r.round(3).sort_values('median').to_string())

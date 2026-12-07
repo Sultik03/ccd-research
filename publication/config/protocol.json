@@ -1,0 +1,305 @@
+{
+  "title": "Runtime Costs of Learned Axis Selection in Conservative Vertex\u2013Face Collision Detection",
+  "base_commit": "65afc940373a19ddc0667c5d3a20b0806ac40072",
+  "submitted_zip_sha256": "10b042a98325ea78753326378d0f8e7445e78af26a18cb2c5f7a1e998e57ede3",
+  "solver": {
+    "primitive": "vertex-face",
+    "arithmetic": "guarded binary64, round to nearest, no FTZ/DAZ; strict, no contraction",
+    "strategy": "bucket DFS by minimum pending lower time",
+    "spatial_tolerance": 1e-06,
+    "minimum_separation": 0,
+    "horizon": 1,
+    "max_iterations": 1000000,
+    "no_zero_toi": false
+  },
+  "learning": {
+    "estimator": "sklearn.tree.DecisionTreeClassifier, default Gini",
+    "estimator_version": "1.9 reported in submitted reproduction guide; original patch/build unavailable",
+    "seed": 0,
+    "minimum_leaf_samples": 200,
+    "selected_depth": 6,
+    "encoded_flat_leaves": 64,
+    "active_leaves_from_e8": 63,
+    "selected_features": [
+      3,
+      4,
+      5,
+      10,
+      11,
+      12
+    ],
+    "training_part": "train",
+    "teacher_train_seed": 11,
+    "teacher_validation_seed": 12,
+    "dagger_training_seeds": [
+      104,
+      106,
+      108,
+      204,
+      206,
+      208
+    ],
+    "trajectory_queries_per_scene_max": 600,
+    "states_per_query_max": 400,
+    "gate_K": 0,
+    "label": "analytical-teacher split axis at a multi-eligible state"
+  },
+  "sampling": {
+    "split_seed": 316207,
+    "train": [
+      "armadillo-rollers",
+      "chain",
+      "cloth-ball",
+      "mat-twist",
+      "n-body-simulation"
+    ],
+    "validation": [
+      "cloth-funnel",
+      "cow-heads"
+    ],
+    "test": [
+      "golf-ball",
+      "puffer-ball",
+      "rod-twist"
+    ],
+    "hard": "top ceil(n/10) by B6 tests per scene, ID tie break"
+  },
+  "timing": {
+    "loops": 3,
+    "warmup_queries": 32,
+    "round_zero": "discard",
+    "pairing": "per round and scene, same shuffled query block, shuffled method order, one core",
+    "aggregation": "sum per-scene ns/loops within each method and round; take median paired ratio",
+    "clock": "native steady_clock now; precomputation, cold input/model loading and output excluded"
+  },
+  "gates": {
+    "hard_max_runtime_ratio": 0.9,
+    "full_max_runtime_ratio": 1.02,
+    "quality_p95_extra_allowed": 1e-06
+  },
+  "archived_timing_inventory": {
+    "e1-headroom-times.csv": {
+      "order_seed": 71207,
+      "rounds_in_file": 8,
+      "retained": 7,
+      "discarded": [
+        0
+      ],
+      "rows": 560,
+      "methods": [
+        "B0",
+        "B5",
+        "B6",
+        "B6-final",
+        "fast-teacher",
+        "tape",
+        "tape-codex"
+      ]
+    },
+    "e10-warm-train-times.csv": {
+      "order_seed": 4401,
+      "rounds_in_file": 9,
+      "retained": 8,
+      "discarded": [
+        0
+      ],
+      "rows": 225,
+      "methods": [
+        "B6",
+        "K0",
+        "K128",
+        "K32",
+        "K8"
+      ]
+    },
+    "e11-select-valid-times.csv": {
+      "order_seed": 6006,
+      "rounds_in_file": 15,
+      "retained": 14,
+      "discarded": [
+        0
+      ],
+      "rows": 150,
+      "methods": [
+        "B6",
+        "F6-dagger-d6-flat",
+        "F6-round0-d6-flat",
+        "F6r-dagger-d6-flat",
+        "F6r-round0-d6-flat"
+      ]
+    },
+    "e12-test-times.csv": {
+      "order_seed": 121707,
+      "rounds_in_file": 15,
+      "retained": 14,
+      "discarded": [
+        0
+      ],
+      "rows": 720,
+      "methods": [
+        "B0",
+        "B5-live",
+        "B6",
+        "B6-codex",
+        "codex-early-tree",
+        "fast-teacher",
+        "selected:F6r-dagger-d6-flat",
+        "tape(not deployable)"
+      ]
+    },
+    "e1b-tapecontrol-times.csv": {
+      "order_seed": 1207,
+      "rounds_in_file": 13,
+      "retained": 12,
+      "discarded": [
+        0
+      ],
+      "rows": 520,
+      "methods": [
+        "B6-final",
+        "fast-teacher",
+        "tape-default",
+        "tape-teacher"
+      ]
+    },
+    "e2-noise-times.csv": {
+      "order_seed": 90412,
+      "rounds_in_file": 7,
+      "retained": 6,
+      "discarded": [
+        0
+      ],
+      "rows": 441,
+      "methods": [
+        "B6-final",
+        "noise0-0.1",
+        "noise0-0.25",
+        "noise0-0.5",
+        "noise0-1.0",
+        "noise1-0.1",
+        "noise1-0.25",
+        "noise1-0.5",
+        "tape"
+      ]
+    },
+    "e4-valid-times-dagger.csv": {
+      "order_seed": 30212,
+      "rounds_in_file": 11,
+      "retained": 10,
+      "discarded": [
+        0
+      ],
+      "rows": 286,
+      "methods": [
+        "B6-final",
+        "fast-teacher",
+        "live:round0/F13-d6",
+        "live:round1/F13-d6",
+        "live:round2/F13-d4",
+        "live:round2/F13-d6",
+        "live:round2/F13-d8",
+        "ovh:round0/F13-d6",
+        "ovh:round1/F13-d6",
+        "ovh:round2/F13-d4",
+        "ovh:round2/F13-d6",
+        "ovh:round2/F13-d8",
+        "tape-teacher"
+      ]
+    },
+    "e4-valid-times-r0.csv": {
+      "order_seed": 30212,
+      "rounds_in_file": 7,
+      "retained": 6,
+      "discarded": [
+        0
+      ],
+      "rows": 182,
+      "methods": [
+        "B6-final",
+        "fast-teacher",
+        "live:round0/F10-d8",
+        "live:round0/F13-d4",
+        "live:round0/F13-d6",
+        "live:round0/F13-d8",
+        "live:round0/F7-d8",
+        "ovh:round0/F10-d8",
+        "ovh:round0/F13-d4",
+        "ovh:round0/F13-d6",
+        "ovh:round0/F13-d8",
+        "ovh:round0/F7-d8",
+        "tape-teacher"
+      ]
+    },
+    "e4-valid-times-select.csv": {
+      "order_seed": 30212,
+      "rounds_in_file": 21,
+      "retained": 20,
+      "discarded": [
+        0
+      ],
+      "rows": 378,
+      "methods": [
+        "B6-final",
+        "fast-teacher",
+        "live:round0/F13-d6",
+        "live:round2/F13-d6",
+        "live:round2/F13-d8",
+        "ovh:round0/F13-d6",
+        "ovh:round2/F13-d6",
+        "ovh:round2/F13-d8",
+        "tape-teacher"
+      ]
+    },
+    "e7-overhead-r0d6.csv": {
+      "order_seed": 5512,
+      "rounds_in_file": 15,
+      "retained": 14,
+      "discarded": [
+        0
+      ],
+      "rows": 210,
+      "methods": [
+        "B6",
+        "features-only",
+        "live-flat",
+        "live-tree",
+        "tape",
+        "tape+features+flat",
+        "tape+features+tree"
+      ]
+    },
+    "e9-lite-valid-times.csv": {
+      "order_seed": 8812,
+      "rounds_in_file": 17,
+      "retained": 16,
+      "discarded": [
+        0
+      ],
+      "rows": 374,
+      "methods": [
+        "B6",
+        "features-only:F13",
+        "features-only:F6",
+        "live:F13-round0-d6",
+        "live:F6-dagger-d6-flat",
+        "live:F6-round0-d4-flat",
+        "live:F6-round0-d6-flat",
+        "live:F6-round0-d6-tree",
+        "live:F6-round0-d8-flat",
+        "tape",
+        "tape+F6-flat"
+      ]
+    }
+  },
+  "audit_runs": {
+    "replication": {
+      "seed": 191207,
+      "measured_rounds": 8
+    },
+    "matched_tape": {
+      "seed": 371207,
+      "measured_rounds": 7
+    }
+  },
+  "e1_panels": "all 10 scenes including 192 rows per original test scene; E1b too"
+}

@@ -1,0 +1,66 @@
+"""Matched trajectory cost audit. A separate offline recorder collects all split choices.
+The timed executable links the unchanged final solver object. File I/O and replay validation are untimed.
+Arguments as in replicate_timing.py. No model fitting. Linux x86-64 native-endian scratch format."""
+from pathlib import Path
+import sys,subprocess as sp,os,shutil,pandas as pd,numpy as np
+A,W,B,O=map(lambda p:Path(p).resolve(),sys.argv[1:5])
+D=O/'controls';D.mkdir(exist_ok=True); cpu=min(os.sched_getaffinity(0))
+# Retain original include provenance for the timed object. Use a separate generated finder for recording.
+for f in ['finder.cpp','learning.hpp','final.hpp','decision.inc']:shutil.copy(B/f,D/f)
+s=(D/'decision.inc').read_text();old='    ++fin::step;';assert s.count(old)==1
+(D/'decision.inc').write_text(s.replace(old,'    if(policy==35 && ml::tape)ml::tape->push_back((unsigned char)split_index);\n'+old))
+s=(A/'src/final_experiment.cpp').read_text()
+key='    if(action=="verify")'; assert s.count(key)==1
+insertion=r'''
+    const char* audit_path=std::getenv("CCD_AUDIT_TAPES");
+    if(action=="write_tapes"){
+        std::ofstream out(audit_path,std::ios::binary);
+        for(auto &e:ids){
+            ml::tape=&e.tape; e.expected=run(queries.at(e.id),mode,e.id);
+            uint32_t n=e.tape.size();
+            out.write((char*)&e.id,sizeof(e.id));out.write((char*)&e.expected.hit,sizeof(int));
+            out.write((char*)&e.expected.toi,sizeof(double));out.write((char*)&e.expected.tol,sizeof(double));
+            out.write((char*)&n,sizeof(n));if(n)out.write((char*)e.tape.data(),n);
+        } return out?0:9;
+    }
+    const bool external=(mode==11&&audit_path!=nullptr);
+    if(external){
+        std::ifstream f(audit_path,std::ios::binary);std::vector<Entry> bank(queries.size());
+        int id;
+        while(f.read((char*)&id,sizeof(id))){
+            Entry &e=bank.at(id);e.id=id;uint32_t n;
+            f.read((char*)&e.expected.hit,sizeof(int));f.read((char*)&e.expected.toi,sizeof(double));
+            f.read((char*)&e.expected.tol,sizeof(double));f.read((char*)&n,sizeof(n));e.tape.resize(n);
+            if(n)f.read((char*)e.tape.data(),n);if(!f)return 10;
+        }
+        for(auto &e:ids){auto &b=bank.at(e.id);if(e.id!=b.id)return 11;e=std::move(b);}
+    }
+'''
+s=s.replace(key,insertion+'\n'+key)
+key='if(mode==11||mode==31||mode==36)for(auto& e:ids){ml::tape=&e.tape;e.expected='
+assert s.count(key)==1;s=s.replace(key,'if(!external && (mode==11||mode==31||mode==36))for(auto& e:ids){ml::tape=&e.tape;e.expected=')
+(D/'driver.cpp').write_text(s)
+flags=['g++','-std=c++17','-O3','-DNDEBUG','-DSPDLOG_COMPILED_LIB','-DNOMINMAX','-march=native','-mavx2','-mno-avx512f','-mno-avx512pf','-mno-avx512er','-mno-avx512cd','-fno-fast-math','-ffp-contract=off']
+for path in [D,W/'ccd-p2/src',W/'ccd-p2/build/lib/src',W/'ccd-p2/build/lib/src/tight_inclusion',W/'eigen-3.4.0',W/'spdlog/include']:flags+=['-I',str(path)]
+for x in ['finder','driver']:
+    sp.run(flags+['-c',D/(x+'.cpp'),'-o',D/(x+'.o')],check=True)
+for name,obj in [('recorder',D/'finder.o'),('timed',B/'normal.o')]:
+    sp.run(['g++',D/'driver.o',obj,*[W/f'ccd-p2/build/{x}.o' for x in ['ccd','avx','interval','logger']],W/'ccd-final/scratch/native/spdlog/libspdlog.a','-pthread','-o',D/name],check=True)
+c=pd.read_csv(W/'ccd-ml/data/cohort.csv.gz');z=c[c.part=='test'];ids=D/'all.ids'
+ids.write_text(''.join(f'{n}\n' for n in z.row));X=W/'ccd-p2/data/input.bin';M=A/'models/lite/F6r-dagger-d6.flat'
+for name,mode,m,tail in [('learned',35,M,[]),('teacher',10,'-',[]),('default',33,'-',['1','0'])]:
+    sp.run([D/'recorder',X,ids,str(mode),'write_tapes',m,'1',*tail],env=dict(os.environ,CCD_AUDIT_TAPES=str(D/(name+'.bin')),FIN_WARM='0'),check=True)
+rng=np.random.default_rng(371207); rec=[]; p=D/'round.ids'
+for rep in range(8):
+    for sc,g in z.groupby('scene'):
+        for sub,rows in [('full',g.row),('hard',g.loc[g.hard,'row'])]:
+            p.write_text(''.join(f'{n}\n' for n in rng.permutation(rows.to_numpy())))
+            for name in rng.permutation(['B6','selected','tape-learned','tape-teacher','tape-default']):
+                env=dict(os.environ,FIN_WARM='0');env.pop('CCD_AUDIT_TAPES',None)
+                mode,m=(6,'-') if name=='B6' else (35,M)
+                if name.startswith('tape-'):
+                    mode,m=11,'-';env['CCD_AUDIT_TAPES']=str(D/(name[5:]+'.bin'))
+                ns,hit,chk,n,_=sp.check_output(['taskset','-c',str(cpu),D/'timed',X,p,str(mode),'batch',m,'3'],env=env,text=True).strip().split(',')
+                rec.append(dict(round=rep,scene=sc+'|'+sub,method=name,n=len(rows),loops=3,ns=int(ns),hits=int(hit),checksum=float(chk),tape_bytes=int(n)))
+    pd.DataFrame(rec).to_csv(O/'matched-tape-times.csv',index=False)
+    print('finished matched',rep,flush=True)

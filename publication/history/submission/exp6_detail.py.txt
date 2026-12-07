@@ -1,0 +1,28 @@
+"""E6: deterministic work counts and correctness for one part (observe build; field-by-field outputs).
+Safety definitions follow ccd-ml/scripts/common.py: missed positives, late/indeterminate TOI against exact
+NYU root enclosures, hits on certified-separated negatives, caps, overflows, and TOI lead quantiles."""
+import sys,io;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from timing import *
+from fractions import Fraction
+part=sys.argv[1];models=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2] else []
+c=pd.read_csv(W/'data/cohort.csv.gz',keep_default_na=False).set_index('row',drop=False);z=c[c.part==part]
+p=panel(W/f'tmp/detail-{part}.ids',z.row)
+methods={'B6':(6,'-'),'B5-exact-teacher':(30,'-'),'smear-B3':(3,'-')}|{'live:'+m:((35,W/'models'/m) if m.endswith('.flat') else (32,W/'models'/(m+'.tree'))) for m in models}
+def safety(df):
+    j=df.join(c[['lo','hi','label','certified_above_tol']],on='row')
+    missed=int(((j.label==1)&(j.hit!=1)).sum());late=indet=0;leads=[]
+    for r in j[(j.lo!='')&(j.hit==1)].itertuples():
+        t=Fraction(float(r.toi));lo,hi=Fraction(r.lo),Fraction(r.hi);late+=int(t>hi);indet+=int(lo<t<=hi);leads.append(float(lo-t))
+    return dict(missed=missed,late=late,indeterminate=indet,certified_hits=int((j.certified_above_tol.eq(1)&j.hit.eq(1)).sum()),
+                caps=int(df.cap.sum()),overflows=int(df.overflow.sum()),exact_n=len(leads),lead_median=float(np.median(leads)),lead_p95=float(np.quantile(leads,.95)))
+out=[];parts=[]
+for name,(mode,model) in methods.items():
+    d=pd.read_csv(io.StringIO(call('final-obs',p,mode,'detail',model)),float_precision='round_trip');d['method']=name;parts.append(d)
+    d=d.join(c[['scene','hard']],on='row')
+    row=dict(method=name,tests=int(d.tests.sum()),hard_tests=int(d[d.hard].tests.sum()),changed=int(d.changed.sum()),opportunities=int(d.eligible.sum()),**safety(d))
+    for s,g in d.groupby('scene'):row['tests:'+s]=int(g.tests.sum())
+    out.append(row)
+pd.concat(parts).to_csv(W/f'results/e6-{part}-detail.csv.gz',index=False)
+r=pd.DataFrame(out).set_index('method');b=r.loc['B6']
+r['tests_ratio']=r.tests/b.tests;r['hard_tests_ratio']=r.hard_tests/b.hard_tests
+r.to_csv(W/f'results/e6-{part}-summary.csv');print(r.T.to_string())

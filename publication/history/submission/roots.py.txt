@@ -1,0 +1,18 @@
+"""Exact TOI enclosures from the NYU WXF roots (logic copied from kit/roots.py, paths changed)."""
+import sys,re,csv
+from pathlib import Path
+sys.path.insert(0,'/home/user/repo_src/ccd-research-main/kit')
+import roots as K
+from wolframclient.deserializers import binary_deserialize
+RAW=Path(sys.argv[1]); out=Path(sys.argv[2])
+with out.open('w') as f:
+    w=csv.writer(f);w.writerow(['id','n_roots','lower','upper','status'])
+    for p in sorted(RAW.glob('*/roots/*wxf')):
+        m=re.fullmatch(r'(\d+)vf_q(\d+)_roots.wxf',p.name); key='/'.join([p.parent.parent.name,*m.groups()])
+        try:
+            roots=binary_deserialize(p.read_bytes()); br=[]
+            for sol in roots:
+                t,=[e[1] for e in sol if str(e.head)=='Rule' and e[0]=='t']; br.append(K.enclosure(t))
+            lo=min(v[0] for v in br);hi=min(v[1] for v in br); assert 0<=lo<=hi<=1
+            w.writerow([key,len(br),lo,hi,'ok'])
+        except Exception as e: w.writerow([key,0,'','',type(e).__name__+': '+str(e)[:100]])

@@ -1,0 +1,43 @@
+{
+  "selected": "F6r-dagger-d6-flat",
+  "candidates": [
+    {
+      "id": "F6-dagger-d6-flat",
+      "path": "models/lite/F6-dagger-d6.flat",
+      "sha256": "4e0157b6afb1eecf06af90bda83feca43bb1873da123e31970288b38acc49e3f",
+      "features": "lite",
+      "layout": "flat",
+      "mode": 35,
+      "warm": 0
+    },
+    {
+      "id": "F6r-dagger-d6-flat",
+      "path": "models/lite/F6r-dagger-d6.flat",
+      "sha256": "4e0157b6afb1eecf06af90bda83feca43bb1873da123e31970288b38acc49e3f",
+      "features": "reciprocal",
+      "layout": "flat",
+      "mode": 35,
+      "warm": 0
+    },
+    {
+      "id": "F6-round0-d6-flat",
+      "path": "models/lite/F6-round0-d6.flat",
+      "sha256": "6b52f68c8843cf793dd9e87d369cda9f88fa6c5512b31b27d6aa38bf3faec72f",
+      "features": "lite",
+      "layout": "flat",
+      "mode": 35,
+      "warm": 0
+    },
+    {
+      "id": "F6r-round0-d6-flat",
+      "path": "models/lite/F6r-round0-d6.flat",
+      "sha256": "6b52f68c8843cf793dd9e87d369cda9f88fa6c5512b31b27d6aa38bf3faec72f",
+      "features": "reciprocal",
+      "layout": "flat",
+      "mode": 35,
+      "warm": 0
+    }
+  ],
+  "validation_rule": "Minimum pooled paired validation median among safety-clean finalists; publication rechecks safety retrospectively.",
+  "validation_median": 0.8422443317121113
+}

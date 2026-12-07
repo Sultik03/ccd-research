@@ -1,0 +1,3 @@
+model,states,matches,devs,correct_devs,false_devs
+F6-round0-d6.flat,101816,93773,31898,24033,1220
+F6r-dagger-d6.flat,101816,93628,31898,24021,1337

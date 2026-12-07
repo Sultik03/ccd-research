@@ -1,0 +1,26 @@
+"""Close validation coverage against original full reference cohort, and check on-policy DAgger claims."""
+from pathlib import Path
+import pandas as pd,numpy as np,sys,subprocess as sp
+from fractions import Fraction
+A,W,B,O=map(lambda x:Path(x).resolve(),sys.argv[1:5])
+c=pd.read_csv(W/'ccd-ml/data/cohort.csv.gz',keep_default_na=False).set_index('row')
+d=pd.read_csv(A/'results/e6-valid-detail.csv.gz',float_precision='round_trip').join(c[['scene','lo','hi','label']],on='row')
+fo=pd.read_csv(W/'kit/results/fallback_exact.csv',keep_default_na=False)
+fallback=set(fo.loc[fo.status=='hit','id'])
+x=c[c.id.isin(fallback)&(c.part=='valid')]
+assert len(x)==23 and (x.lo=='0').all() and (x.hi=='0').all()
+out=[]
+for m,g in d.groupby('method'):
+    e=g[g.lo!=''];t=[Fraction(float(k)) for k in e.toi];l=[Fraction(k) for k in e.lo];h=[Fraction(k) for k in e.hi]
+    v=[float(a-b) for a,b in zip(l,t)]
+    out.append(dict(method=m,refs=len(e),miss=int(((g.label==1)&(g.hit!=1)).sum()),indet=sum(a<b<=u for a,b,u in zip(l,t,h)),late=sum(a>b for a,b in zip(t,h)),p50=np.median(v),p95=np.quantile(v,.95),fallback_0_hits=sum(g.row.isin(x.index)&(g.hit==1)&(g.toi==0))))
+pd.DataFrame(out).to_csv(O/'validation-quality.csv',index=False)
+rs=[]
+for f in ['round0/F13-d6.tree','round2/F13-d6.tree','lite/F6r-dagger-d6.flat']:
+    pr=sp.Popen([B/'normal',W/'ccd-p2/data/input.bin',O/'valid.ids','35' if f.endswith('flat') else '32','trace',A/'models'/f,'1'],stdout=sp.PIPE,text=True);next(pr.stdout)
+    total=match=dev=recall=0
+    for line in pr.stdout:
+        r,k,b,m,t,a,_=line.split(',',6)
+        total+=1;match+=t==a;dev+=t!=b;recall+=t!=b and t==a
+    assert pr.wait()==0;rs.append(dict(model=f,states=total,matches=match,agreement=match/total,deviations=dev,recall=recall/dev))
+pd.DataFrame(rs).to_csv(O/'validation-on-policy.csv',index=False)

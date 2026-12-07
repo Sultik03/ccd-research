@@ -1,0 +1,14 @@
+"""E8: 6-feature (f3-f5 width ratios, f10-f12 kill proxies) trees; training scenes only, offline score on validation."""
+import sys,glob,os;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from imitation import *
+W='/home/user/ccd-final-ml/';os.makedirs(W+'models/lite',exist_ok=True)
+va=load([W+'results/traces-teacher-valid.csv.gz']);v2=va.copy()
+for i,c in enumerate(LITE):v2[f'f{i}']=va[f'f{c}']
+sets={'round0':[W+'results/traces-teacher-train.csv.gz'],'dagger':[W+'results/traces-teacher-train.csv.gz']+sorted(glob.glob(W+'results/traces-dagger-r*-train.csv.gz'))}
+rows=[]
+for name,files in sets.items():
+    tr=load(files)
+    for depth in [4,6,8]:
+        clf=fit_cols(tr,LITE,depth);p=W+f'models/lite/F6-{name}-d{depth}.tree';export_cols(clf,LITE,p);flatten(p,p.replace('.tree','.flat'))
+        rows.append(dict(model=f'F6-{name}-d{depth}',train_states=len(tr),leaves=int(clf.get_n_leaves()),**score(va,predict(clf,v2,6))));print(rows[-1],flush=True)
+pd.DataFrame(rows).to_csv(W+'results/e8-lite-offline.csv',index=False)

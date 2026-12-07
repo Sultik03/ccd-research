@@ -1,0 +1,32 @@
+# Research log: final ML investigation (Claude, 2026-12-07, UTC)
+
+- **10:38** Extracted `ccd-research-main.zip`; `verify_export.py` passes.
+  - Missing raw inputs: input.bin, metadata, cohort, enrollment and the NYU archives.
+  - Read README, DATA_ACCESS, phases-4-6, the ccd-ml protocol and code, the ccd-p2 build chain, and kit/build_replay.py.
+- **10:41** Wrote `fetch_inputs.py`, which streams the archives, keeps only the needed rows and hashes on the fly.
+  - cloth-funnel test run took 4.5 s, SHA OK. Then streamed the other five; all SHA OK.
+- **10:46** Fetched Sample-Queries a744562. `wolframclient` would not build from sdist; the binary wheel worked. Decoded 10,080 exact roots (23 unsupported `First`).
+- **10:48** `build_input.py`: 19,233/19,233 geometry hashes match. Cohort counts match Codex (3,469 / 3,453 / 2,004).
+- **10:50** Copied ccd-p2 and ccd-ml to `ws/`. Ran bootstrap, built spdlog, then build, link, the ML build, deep_build and meta_build.
+  - Native outputs field-identical to the saved test details for B0, B5, B6 and tree-10-gate.
+- **10:52** `final_build.sh`: an isolated build adding policies 30–37.
+  - First attempt failed because the hook went before `base_axis`; fixed by inserting it after line 2 of decision.inc.
+  - Verify: fast teacher equals B5 on 4,330,726 decisions.
+- **10:55** E1 headroom. A 2-round smoke test showed cross-binary B6 differing by up to 13%, so I switched to same-binary references.
+  - 8 rounds: tape 0.767, fast teacher 1.360, B5 1.527.
+- **10:58** Checked Codex's "194,722 decisions": it is the test-scene pooled count, not a bug.
+- **11:00** E1b tape-default control (13 rounds): 0.963. E2 error injection (train + valid, 7 rounds).
+- **11:02** Teacher traces (train 437,603 states; valid 101,816).
+  - E3 tree fits; the first export wrote numpy reprs (`np.float64(...)`), which the C++ loader rejected; fixed with `float()`.
+- **11:05** E4 validation timing; E5 DAgger (2 rounds, ~5 min).
+- **11:13** On-policy agreement ~0.90. A kill-proxy threshold alone learns nothing.
+  - E6 validation detail: tests 0.65×, safety clean.
+- **11:18** E7 overhead decomposition: features alone +91 ns per split. Added the branchless tree (byte-identical).
+- **11:24** E8: six-feature subset keeps 0.921 agreement. Lite extractor byte-identical. E9 validation timing.
+- **11:31** Reciprocal features. The first build failed (missing forward declaration), so a drift check I had already run used the stale binary. I rebuilt and reran it: 0 output differences.
+- **11:33** E10 warm-up gate on train: no gain (K = 0 kept).
+  - The live tree on the train headroom panel is ≈1.01×, a warning sign recorded before test.
+- **11:36** E11 selection on validation (F6r-dagger-d6-flat, 0.842); `selection.json` written.
+  - The same model measured 0.875 vs 0.972 in separate runs, showing about 10% noise.
+- **11:40** E12 single test run (15 rounds): selected 1.067 full / 1.027 hard. E6 test detail: 0.804 tests, safety clean.
+- **11:45** Wrote the reports. The Codex export still verifies.

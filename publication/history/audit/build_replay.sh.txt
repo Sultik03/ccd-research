@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Use existing Phase 2 and deep stage objects under the supplied parent directory.
+set -eu
+A=$(realpath "$1")
+W=$(realpath "$2")
+S=$(realpath "$3")
+mkdir -p "$S/ws/ccd-ml/build" "$S/ws/ccd-p2/build/baseref/spdlog"
+ln -sfn "$W/ccd-ml/build/deep" "$S/ws/ccd-ml/build/deep"
+ln -sfn "$W/ccd-p2/src" "$S/ws/ccd-p2/src"
+for k in lib ccd.o avx.o interval.o logger.o; do ln -sfn "$W/ccd-p2/build/$k" "$S/ws/ccd-p2/build/$k"; done
+for k in spdlog eigen-3.4.0; do ln -sfn "$W/$k" "$S/ws/$k"; done
+ln -sfn "$W/ccd-final/scratch/native/spdlog/libspdlog.a" "$S/ws/ccd-p2/build/baseref/spdlog/libspdlog.a"
+WS="$S/ws" bash "$A/scripts/final_build.sh"

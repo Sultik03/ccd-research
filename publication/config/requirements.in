@@ -1,0 +1,16 @@
+# Numerical, root-decoding and figure environment. Decoder source pin: scripts/decoder.sh.
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.61.1
+kiwisolver==1.4.9
+matplotlib==3.10.8
+mpmath==1.3.0
+numpy==2.3.5
+packaging==26.3
+pandas==2.2.3
+pillow==13.0.0
+pyparsing==3.3.2
+python-dateutil==4.0.0
+pytz==2026.6
+sympy==1.14.0
+tzdata==2026.6

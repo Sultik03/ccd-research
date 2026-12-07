@@ -1,0 +1,21 @@
+"""E5: training-only DAgger. Each round runs every current tree live (mode 32) on fresh training queries,
+labels every visited multi-axis state with the exact teacher, aggregates with all earlier training data, refits."""
+import sys,subprocess;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from imitation import *
+from pathlib import Path
+W=Path('/home/user/ccd-final-ml');S=W/'scripts'
+va=load([W/'results/traces-teacher-valid.csv.gz']);data=[W/'results/traces-teacher-train.csv.gz'];rows=[]
+prev='round0'
+for rnd in [1,2]:
+    out=W/f'models/round{rnd}';out.mkdir(exist_ok=True,parents=True)
+    for depth in [4,6,8]:
+        f=W/f'results/traces-dagger-r{rnd}-d{depth}-train.csv.gz'
+        subprocess.run(['python3',S/'collect_traces.py','train','32',W/f'models/{prev}/F13-d{depth}.tree',f,'600','400',str(100*rnd+depth)],check=True,stdout=subprocess.DEVNULL)
+        data.append(f)
+    tr=load(data)
+    for depth in [4,6,8]:
+        clf=fit(tr,13,depth);export(clf,out/f'F13-d{depth}.tree')
+        rows.append(dict(round=rnd,depth=depth,train_states=len(tr),**score(va,predict(clf,va,13))))
+        print(rows[-1],flush=True)
+    prev=f'round{rnd}'
+pd.DataFrame(rows).to_csv(W/'results/e5-dagger-offline.csv',index=False)

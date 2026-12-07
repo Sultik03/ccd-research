@@ -1,0 +1,17 @@
+"""E2: closed-loop error injection into the exact teacher tape (train+valid scenes, headroom panel only).
+kind 0: with prob p a multi-axis decision reverts to the default axis. kind 1: with prob p it is replaced by a
+uniformly random eligible axis. Tapes are generated untimed, then replayed (mode 11) under the timer."""
+import sys,io;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from timing import *
+c=pd.read_csv(W/'data/cohort.csv.gz');c=c[c.part.isin(['train','valid'])];tmp=W/'tmp'
+groups={s:g.row.tolist() for s,g in c[c.headroom_sample].groupby('scene')}
+grid=[(0,.1),(0,.25),(0,.5),(0,1.0),(1,.1),(1,.25),(1,.5)]
+methods={'B6-final':('final',6,'-',()),'tape':('final',11,'-',()),**{f'noise{k}-{p}':('final',11,'-',(p,k,33)) for k,p in grid}}
+# realised agreement with the teacher on multi-axis decisions
+allrows=sum(groups.values(),[]);pp=panel(tmp/'noise-all.ids',allrows);agr=[]
+for k,p in grid:
+    d=pd.read_csv(io.StringIO(call('final',pp,33,'trace','-',1,(p,k))),usecols=['row','base','teacher','choice'])
+    agr.append(dict(kind=k,p=p,states=len(d),agree=(d.teacher==d.choice).mean(),teacher_dev=(d.teacher!=d.base).mean(),dev_recall=((d.teacher==d.choice)&(d.teacher!=d.base)).sum()/(d.teacher!=d.base).sum()))
+pd.DataFrame(agr).to_csv(W/'results/e2-noise-agreement.csv',index=False);print(pd.DataFrame(agr).round(3))
+t=batch(methods,groups,int(sys.argv[1]),3,90412,W/'results/e2-noise-times.csv',tmp)
+per,med,lo,hi=ratios(t,'B6-final');print(per.round(3).to_string());print(pd.DataFrame(dict(median=med,min=lo,max=hi)).round(3))

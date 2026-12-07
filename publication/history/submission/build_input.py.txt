@@ -1,0 +1,45 @@
+"""Recreate ccd-p2/data/input.bin (only the 19,233 ML rows; other rows are NaN and are never referenced)
+and a cohort table equivalent to ccd-ml/data/cohort.csv.gz for the columns the ML code uses.
+Every row's 24 binary64 coordinates must hash to the SHA-256 recorded in splits.csv.gz."""
+import csv, gzip, hashlib, sys
+from fractions import Fraction
+from pathlib import Path
+import numpy as np, pandas as pd
+SRC=Path(sys.argv[1]); W=Path(sys.argv[2]); RAW=W/'data/raw'; SQ=W/'deps/Sample-Queries'
+s=pd.read_csv(SRC/'ccd-ml/data/splits.csv.gz',keep_default_na=False)
+def exact(lines):
+    out=[]
+    for line in lines:
+        v=list(map(int,line.split(',')[:6])); out+= [Fraction(v[i],v[i+1]) for i in (0,2,4)]
+    assert len(out)==24; return out
+geom={}; label={}
+for scene in s[s.source=='nyu'].scene.unique():
+    for r in csv.DictReader(open(RAW/scene/'rows.csv')):
+        geom[r['id']]=exact(r['lines'].split('|')); label[r['id']]=int(r['label'])
+cache={}
+for r in s[s.source=='older'].itertuples():
+    scene,file,i=r.id.split('/'); i=int(i)
+    if (scene,file) not in cache: cache[scene,file]=(SQ/scene/'vertex-face'/(file+'.csv')).read_text().splitlines()
+    lines=cache[scene,file][8*i:8*i+8]; ys={int(l.rsplit(',',1)[1]) for l in lines}; assert len(ys)==1
+    geom[r.id]=exact([l.rsplit(',',1)[0] for l in lines]); label[r.id]=ys.pop()
+dom={r['scene']:[float(r['max_x']),float(r['max_y']),float(r['max_z'])] for r in csv.DictReader(open(SRC/'ccd-p2/results/nyu-domain.csv'))}
+n=int(s.row.max())+1; X=np.full((n,28),np.nan)
+bad=0
+for r in s.itertuples():
+    v=np.array([float(x) for x in geom[r.id]],dtype='<f8')
+    if hashlib.sha256(v.tobytes()).hexdigest()!=r.sha256: bad+=1; continue
+    X[r.row,:24]=v; X[r.row,24]=1e-6; X[r.row,25:]=dom.get(r.scene,np.abs(v.reshape(8,3)).max(axis=0))
+print('rows',len(s),'sha mismatches',bad); assert bad==0
+(W/'data').mkdir(exist_ok=True); X.astype('<f8').tofile(W/'data/input.bin')
+times={}
+tr=W/'data/times_reference.csv'
+if tr.exists():
+    for r in csv.DictReader(open(tr)):
+        if r['status']=='ok': times[r['id']]=(r['lower'],r['upper'])
+cert=pd.read_csv(SRC/'ccd-p2/results/separation.csv').set_index('row').certified_above_distance_tol
+c=s.copy(); c['label']=c.id.map(label)
+c['lo']=[times.get(i,('',''))[0] if src=='nyu' else '' for i,src in zip(c.id,c.source)]
+c['hi']=[times.get(i,('',''))[1] if src=='nyu' else '' for i,src in zip(c.id,c.source)]
+c['certified_above_tol']=c.row.map(cert).fillna(0).astype(int)
+c.to_csv(W/'data/cohort.csv.gz',index=False)
+print(c.groupby('part').agg(n=('row','size'),pos=('label','sum'),exact=('lo',lambda x:(x!='').sum()),cert=('certified_above_tol','sum')))

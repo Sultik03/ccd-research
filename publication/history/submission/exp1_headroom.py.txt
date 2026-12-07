@@ -1,0 +1,11 @@
+"""E1: tape replay vs live teachers on Codex's headroom panel (192 per scene, all 10 scenes; diagnostic only,
+no fitting). Reproduces replay/B6 and B5/B6 and adds the exact fast teacher (mode 30)."""
+import sys;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from timing import *
+c=pd.read_csv(W/'data/cohort.csv.gz');tmp=W/'tmp';tmp.mkdir(exist_ok=True)
+groups={s:g.row.tolist() for s,g in c[c.headroom_sample].groupby('scene')}
+methods={'B6':('historical',6,'-',()),'B5':('historical',5,'-',()),'B0':('pristine',0,'-',()),
+         'tape-codex':('normal',11,'-',()),'tape':('final',11,'-',()),'fast-teacher':('final',30,'-',()),'B6-final':('final',6,'-',())}
+t=batch(methods,groups,int(sys.argv[1]) if len(sys.argv)>1 else 8,3,71207,W/'results/e1-headroom-times.csv',tmp)
+per,med,lo,hi=ratios(t,'B6')
+print(per.round(3).to_string());print('pooled median',med.round(4).to_dict());print('min',lo.round(4).to_dict());print('max',hi.round(4).to_dict())

@@ -1,0 +1,28 @@
+"""Full-depth teacher-driven (mode 30) or policy-driven (mode 32, DAgger) state traces with teacher labels.
+Only rows in the requested parts are traced. Per query at most CAP states are kept (uniform, seeded)."""
+import sys,io,subprocess;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from timing import *
+parts=sys.argv[1].split(',');mode=int(sys.argv[2]);model=sys.argv[3];out=sys.argv[4];per_scene=int(sys.argv[5]);cap=int(sys.argv[6]);seed=int(sys.argv[7])
+c=pd.read_csv(W/'data/cohort.csv.gz');c=c[c.part.isin(parts)]
+rng=np.random.default_rng(seed);rows=[]
+for s,g in c.groupby('scene'):
+    g=g[g.splits>0];rows+=sorted(rng.choice(g.row.values,min(per_scene,len(g)),replace=False).tolist())
+p=panel(W/f'tmp/trace-{seed}.ids',rows)
+cmd=[str(BIN['final']),str(INP),str(p),str(mode),'trace',model,'1']
+proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,text=True)
+header=proc.stdout.readline().strip().split(',');buf={};keep=[]
+def flush(r,lines):
+    if len(lines)>cap:idx=np.sort(rng.choice(len(lines),cap,replace=False));lines=[lines[i] for i in idx]
+    keep.extend(lines)
+cur=None;lines=[]
+for line in proc.stdout:
+    r=line.split(',',1)[0]
+    if r!=cur:
+        if cur is not None:flush(cur,lines)
+        cur,lines=r,[]
+    lines.append(line)
+if cur is not None:flush(cur,lines)
+assert proc.wait()==0
+df=pd.read_csv(io.StringIO(','.join(header)+'\n'+''.join(keep)),float_precision='round_trip')
+df=df.merge(c[['row','scene','part']],on='row');df.to_csv(out,index=False,compression='gzip')
+print(len(rows),'queries',len(df),'states');print(df.groupby('scene').apply(lambda z:pd.Series(dict(n=len(z),teacher_dev=(z.teacher!=z.base).mean(),choice_dev=(z.choice!=z.base).mean(),agree=(z.choice==z.teacher).mean()))).round(3))

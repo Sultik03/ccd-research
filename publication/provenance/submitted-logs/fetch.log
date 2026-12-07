@@ -1,0 +1,5 @@
+{'scene': 'armadillo-rollers', 'sha256': '27c7fb7349e5498f0652720bbda2b77b4ed6a7fce7797d731a5dad25b4d30037', 'bytes': 245015887, 'pinned_ok': True, 'rows': 2048}
+{'scene': 'cloth-ball', 'sha256': '7f2872c350f1a2176974dad1547a131a0e26a7e6b2c1ef0a3376fe1d84c59442', 'bytes': 317747290, 'pinned_ok': True, 'rows': 2048}
+{'scene': 'rod-twist', 'sha256': '1e7e24b33a710a01c1d8d26c9591b7fc47d96ec0013f0100a073e4173ef95d52', 'bytes': 252475210, 'pinned_ok': True, 'rows': 2048}
+{'scene': 'n-body-simulation', 'sha256': '19ec7a4865309daa04c5f81a34bce6b473e6c4c8e1f71bc2241e4f232f5d90ab', 'bytes': 561078239, 'pinned_ok': True, 'rows': 2048}
+{'scene': 'puffer-ball', 'sha256': '5b2d06095a065944ca8ba465c9f2f2f3cb6cc12624a8e856c37d185280f89ae3', 'bytes': 835698476, 'pinned_ok': True, 'rows': 2048}

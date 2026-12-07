@@ -1,0 +1,34 @@
+"""Native batch timing harness (same protocol as ccd-ml/scripts/headroom.py: shuffled method order per
+round and scene, 32-call warm-up, round 0 discarded in analysis, single pinned core)."""
+import os,subprocess,sys,json
+import numpy as np,pandas as pd
+from pathlib import Path
+W=Path('/home/user/ccd-final-ml');WS=W/'ws';INP=W/'data/input.bin'
+BIN={'final':WS/'ccd-ml/build/final/normal','final-obs':WS/'ccd-ml/build/final/observe','historical':WS/'ccd-ml/build/historical',
+     'normal':WS/'ccd-ml/build/normal','pristine':WS/'ccd-ml/build/pristine','deep':WS/'ccd-ml/build/deep/normal'}
+CPU=str(min(os.sched_getaffinity(0)))
+def call(binary,ids,mode,action,model='-',loops=1,extra=()):
+    cmd=['taskset','-c',CPU,str(BIN[binary]),str(INP),str(ids),str(mode),action,str(model),str(loops),*map(str,extra)]
+    return subprocess.check_output(cmd,text=True)
+def panel(path,rows):
+    Path(path).write_text(''.join(f'{r}\n' for r in rows));return path
+def batch(methods,groups,rounds,loops,seed,out,tmp):
+    """methods: dict name->(binary,mode,model,extra). groups: dict scene->rows."""
+    rng=np.random.default_rng(seed);recs=[]
+    for rep in range(rounds):
+        for scene,rows in groups.items():
+            rows=list(rows);p=panel(tmp/f'p-{scene}.ids',[rows[i] for i in rng.permutation(len(rows))])
+            names=list(methods);rng.shuffle(names)
+            for name in names:
+                b,m,model,extra=methods[name]
+                ns,h,chk,by,*_=call(b,p,m,'batch',model,loops,extra).strip().split(',')
+                recs.append(dict(round=rep,scene=scene,method=name,n=len(rows),loops=loops,ns=int(ns),hits=int(h),checksum=float(chk),tape_bytes=int(by)))
+        pd.DataFrame(recs).to_csv(out,index=False)
+    return pd.DataFrame(recs)
+def ratios(t,ref):
+    t=t[t['round']>0].copy();t['time']=t.ns/t.loops
+    a=t.pivot_table(index=['scene','round'],columns='method',values='time')
+    r=a.div(a[ref],axis=0)
+    per=r.groupby('scene').median()
+    pooled=a.groupby('round').sum();pooled=pooled.div(pooled[ref],axis=0)
+    return per,pooled.median(),pooled.min(),pooled.max()

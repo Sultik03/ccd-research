@@ -1,0 +1,19 @@
+"""Second-host replication, same frozen executable for all policies, no training or tuning."""
+from pathlib import Path
+import sys,os,subprocess as sp,numpy as np,pandas as pd
+A,W,B,O=map(lambda v:Path(v).resolve(),sys.argv[1:5]);O.mkdir(parents=True,exist_ok=True)
+C=pd.read_csv(W/'ccd-ml/data/cohort.csv.gz');X=W/'ccd-p2/data/input.bin'
+cpu=min(os.sched_getaffinity(0));rng=np.random.default_rng(191207)
+M=A/'models/lite/F6r-dagger-d6.flat'
+methods={'B6':(6,'-'),'B6-AA':(6,'-'),'B3':(3,'-'),'B5':(5,'-'),'selected':(35,M),'tape':(11,'-')}
+records=[];z=C[C.part=='test']
+for rep in range(9): # first round discarded
+    for scene,g in z.groupby('scene'):
+        for subset,rows in [('full',g.row),('hard',g.loc[g.hard,'row'])]:
+            p=O/'round.ids';p.write_text(''.join(f'{i}\n' for i in rng.permutation(rows.to_numpy())))
+            for name in rng.permutation(list(methods)):
+                mode,model=methods[name]
+                ns,h,chk,size,_=sp.check_output(['taskset','-c',str(cpu),B/'normal',X,p,str(mode),'batch',model,'3'],text=True,env=dict(os.environ,FIN_WARM='0')).strip().split(',')
+                records.append(dict(round=rep,scene=scene+'|'+subset,method=name,n=len(rows),loops=3,ns=int(ns),hits=int(h),checksum=float(chk),tape_bytes=int(size)))
+    pd.DataFrame(records).to_csv(O/'replication-times.csv',index=False)
+    print('finished',rep,flush=True)

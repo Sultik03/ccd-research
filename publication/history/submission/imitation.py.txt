@@ -1,0 +1,60 @@
+"""Full-trajectory imitation of the exact analytical teacher with tiny decision trees.
+Training data: training scenes only. Offline scoring: validation scenes only (test scenes never read here)."""
+import sys,json;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+import numpy as np,pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+FS={'F7':7,'F10':10,'F13':13}
+def load(paths):
+    d=pd.concat([pd.read_csv(p,float_precision='round_trip') for p in paths],ignore_index=True)
+    assert set(d.part)<= {'train','valid'};return d
+def fit(d,k,depth,leaf=200,seed=0):
+    X=d[[f'f{i}' for i in range(k)]].values;y=d.teacher.values
+    return DecisionTreeClassifier(max_depth=depth,min_samples_leaf=leaf,random_state=seed).fit(X,y)
+def export(clf,path):
+    t=clf.tree_;nodes=[]
+    for i in range(t.node_count):
+        v=np.zeros(3);vals=t.value[i][0];vals=vals/vals.sum()
+        for j,cls in enumerate(clf.classes_):v[int(cls)]=vals[j]
+        if t.children_left[i]<0:nodes.append(f'-1 0 -1 -1 {float(v[0])!r} {float(v[1])!r} {float(v[2])!r}')
+        else:nodes.append(f'{t.feature[i]} {float(t.threshold[i])!r} {t.children_left[i]} {t.children_right[i]} 0 0 0')
+    open(path,'w').write(f'{len(nodes)}\n'+'\n'.join(nodes)+'\n')
+def predict(clf,d,k):
+    """Exact emulation of fin::Tree::choose in float64 (highest leaf score among eligible axes, ties keep base)."""
+    t=clf.tree_;X=d[[f'f{i}' for i in range(k)]].values;node=np.zeros(len(X),int)
+    for _ in range(t.max_depth+1):
+        inner=t.children_left[node]>=0
+        go=X[np.arange(len(X)),np.maximum(t.feature[node],0)]<=t.threshold[node]
+        node=np.where(inner,np.where(go,t.children_left[node],t.children_right[node]),node)
+    s=np.zeros((len(X),3))
+    for j,cls in enumerate(clf.classes_):s[:,int(cls)]=t.value[node,0,j]/t.value[node,0].sum(axis=1)
+    mask=d['mask'].values;base=d.base.values;best=base.copy()
+    for a in range(3):
+        ok=((mask>>a)&1).astype(bool)&(s[:,a]>s[np.arange(len(s)),best]);best=np.where(ok,a,best)
+    return best
+def score(d,pred):
+    dev=d.teacher!=d.base
+    return dict(states=len(d),agree=float((pred==d.teacher).mean()),dev_recall=float(((pred==d.teacher)&dev).sum()/max(1,dev.sum())),
+                false_dev=float(((pred!=d.base)&(pred!=d.teacher)).mean()),changed=float((pred!=d.base).mean()))
+def flatten(tree_path,out_path):
+    """Convert an exported pointer tree into a complete branchless tree of its own depth (same decisions)."""
+    L=open(tree_path).read().split('\n');n=int(L[0]);N=[l.split() for l in L[1:n+1]]
+    def depth(i):return 0 if int(N[i][0])<0 else 1+max(depth(int(N[i][2])),depth(int(N[i][3])))
+    D=depth(0);feat=[0]*((1<<D)-1);cut=['1e308']*((1<<D)-1);leaf=[None]*(1<<D)
+    def fill(i,pos,d):
+        if d==D:leaf[pos-((1<<D)-1)]=' '.join(N[i][4:7]);return
+        if int(N[i][0])<0:feat[pos]=0;cut[pos]='1e308';fill(i,2*pos+1,d+1);fill(i,2*pos+2,d+1);return
+        feat[pos]=int(N[i][0]);cut[pos]=N[i][1];fill(int(N[i][2]),2*pos+1,d+1);fill(int(N[i][3]),2*pos+2,d+1)
+    fill(0,0,0)
+    open(out_path,'w').write(f'{D}\n'+''.join(f'{f} {c}\n' for f,c in zip(feat,cut))+''.join(v+'\n' for v in leaf))
+LITE=[3,4,5,10,11,12]
+def fit_cols(d,cols,depth,leaf=200,seed=0):
+    return DecisionTreeClassifier(max_depth=depth,min_samples_leaf=leaf,random_state=seed).fit(d[[f'f{i}' for i in cols]].values,d.teacher.values)
+def export_cols(clf,cols,path):
+    """Export with subset feature indices mapped back to the full feature vector positions."""
+    export(clf,path);L=open(path).read().split('\n');out=[L[0]]
+    for l in L[1:]:
+        if not l:continue
+        p=l.split()
+        if int(p[0])>=0:p[0]=str(cols[int(p[0])])
+        out.append(' '.join(p))
+    open(path,'w').write('\n'.join(out)+'\n')

@@ -1,0 +1,12 @@
+"""E11: final selection on VALIDATION only; writes models/selection.json before any test-scene run."""
+import sys,json;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from timing import *
+c=pd.read_csv(W/'data/cohort.csv.gz');tmp=W/'tmp';M=W/'models'
+groups={s:g.row.tolist() for s,g in c[c.part=='valid'].groupby('scene')}
+cands={'F6-dagger-d6-flat':M/'lite/F6-dagger-d6.flat','F6r-dagger-d6-flat':M/'lite/F6r-dagger-d6.flat','F6r-round0-d6-flat':M/'lite/F6r-round0-d6.flat','F6-round0-d6-flat':M/'lite/F6-round0-d6.flat'}
+methods={'B6':('final',6,'-',()),**{k:('final',35,v,()) for k,v in cands.items()}}
+t=batch(methods,groups,int(sys.argv[1]),3,6006,W/'results/e11-select-valid-times.csv',tmp)
+t=t[t['round']>0].copy();t['time']=t.ns/t.loops;a=t.groupby(['round','method']).time.sum().unstack();r=a.div(a.B6,axis=0).median().drop('B6').sort_values()
+print(r.round(3).to_dict())
+best=r.index[0];json.dump(dict(selected=best,model=str(cands[best]),mode=35,warm=0,rule='lowest median pooled validation time among live candidates; all passed validation safety',valid_median=float(r.iloc[0])),open(M/'selection.json','w'),indent=1)
+print(open(M/'selection.json').read())

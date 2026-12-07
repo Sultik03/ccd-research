@@ -1,0 +1,10 @@
+"""E1b: replay-mechanism control. 'tape-default' replays the default rule's own decisions (noise kind 0, p=1),
+so tape-teacher/tape-default isolates the value of the teacher's decisions from the replay mechanism."""
+import sys;sys.path.insert(0,'/home/user/ccd-final-ml/scripts')
+from timing import *
+c=pd.read_csv(W/'data/cohort.csv.gz');tmp=W/'tmp'
+groups={s:g.row.tolist() for s,g in c[c.headroom_sample].groupby('scene')}
+methods={'B6-final':('final',6,'-',()),'tape-default':('final',11,'-',(1.0,0,33)),'tape-teacher':('final',11,'-',()),'fast-teacher':('final',30,'-',())}
+t=batch(methods,groups,int(sys.argv[1]),3,1207,W/'results/e1b-tapecontrol-times.csv',tmp)
+per,med,lo,hi=ratios(t,'B6-final');print(per.round(3).to_string());print(pd.DataFrame(dict(median=med,min=lo,max=hi)).round(3))
+per,med,lo,hi=ratios(t,'tape-default');print('vs tape-default');print(pd.DataFrame(dict(median=med,min=lo,max=hi)).round(3))

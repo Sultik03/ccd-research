@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Full tests & Hard tests & Xeon F/H & EPYC F/H \\
+\midrule
+Default & 4408152 & 2048729 & 1.000 / 1.000 & 1.000 / 1.000 \\
+Smear & 3808935 & 1597308 & --- & 1.012 / 0.916 \\
+Analytical & 3486854 & 1589711 & 1.548 / 1.439 & 1.451 / 1.397 \\
+Fast teacher & 3486854 & 1589711 & 1.341 / 1.253 & --- \\
+Learned & 3546233 & 1605818 & 1.067 / 1.027 & 1.087 / 1.043 \\
+Teacher tape & 3486854 & 1589711 & 0.797 / 0.785 & 0.802 / 0.782 \\
+\bottomrule
+\end{tabular}
