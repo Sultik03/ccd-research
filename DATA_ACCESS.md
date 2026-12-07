@@ -1,0 +1,16 @@
+# Dataset sources and export scope
+
+This private snapshot contains the research team's code, fitted parameters, split IDs, solver measurements and reports. It uses zero Git LFS objects. Large third-party archives, source meshes, coordinate arrays, third-party per-query ground-truth catalogs, publisher PDFs, supplied literature documents and previous ZIPs are excluded.
+
+## Obtain input data from the authors
+
+- Full scalable CCD queries, meshes and ground truth are at the [NYU full dataset record](https://archive.nyu.edu/handle/2451/74508) and [authors’ project site](https://continuous-collision-detection.github.io/scalable_ccd/). The deposit metadata and its README did not identify a redistribution license for the entire deposit. Obtain the files from the archive under the conditions applicable to your use.
+- The separate [scalable sample repository](https://github.com/Continuous-Collision-Detection/Sample-Scalable-CCD-Data/tree/d1de594b017d98b37be67f02f74e541e74804109) carries Apache-2.0. The [older sample queries](https://github.com/Continuous-Collision-Detection/Sample-Queries/tree/a744562c7a842e9eee033fcea290e75a4a8e7b4e) carry MIT. [Handcrafted NYU queries](https://archive.nyu.edu/handle/2451/61519) and the [NYU collection](https://archive.nyu.edu/handle/2451/61518) are available from their depositors.
+- Source URLs and hashes are in [pinned sources](kit/provenance/sources.json), [archive inventory](kit/provenance/pinned_archives.csv), and [local scientific input checksums](upstream-input-checksums.json). The [historical download script](kit/fetch_archives.py) records the original bitstream names. Check the data terms before obtaining or sharing copies.
+- The [pinned Tight Inclusion source](third_party/Tight-Inclusion/) retains its [MIT license](third_party/Tight-Inclusion/LICENSE). Local solver modifications are in the research source and generated variants. Other dependency revisions and license notices are in the provenance directories. The original paper is available from the [publisher](https://doi.org/10.1145/3460775).
+
+## Working with the export
+
+`ccd-ml/data/splits.csv.gz` contains all 19,233 study rows and the exact frozen scene partition and sampling flags. The projection retains row and source-query IDs, scene/frame, geometry hashes, baseline counts and sample memberships. `enrollment-ids.csv.gz` records the rows enrolled before sampling. The original full numeric matrices, per-query published truth and certified-root intervals remain upstream or in the researcher's original workspace. Historical per-query census and audit exports similarly omit input ground-truth fields. Preserved solver TOIs, computational costs, benchmark outcomes and summary accuracy statistics are experimental results.
+
+For independent replay with authorized input access, follow the archived phase guides to recreate the Phase 1 layout and the Phase 2 packed input. Compare files against `upstream-input-checksums.json`; compare row IDs and geometry hashes to the exported splits. Original guides and scripts that refer to raw inputs or a full historical ZIP assume that layout. Omitted inputs are unnecessary for reading the results or importing the trained parameters. No experiments were rerun for this transfer.

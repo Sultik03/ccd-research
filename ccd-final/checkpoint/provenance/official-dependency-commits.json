@@ -1,0 +1,18 @@
+{
+  "spdlog": {
+    "revision": "ad0e89cbfb4d0c1ce4d097e134eb7be67baebb36",
+    "cache_key": "3f1a872999ca96ce50003a293cd3768892029aef"
+  },
+  "eigen": {
+    "revision": "3147391d946bb4b6c68edd901f2add6ac1f31f8c",
+    "cache_key": "9cb760a6fcc3143cbb7856ce4548b1cf4b385f2e"
+  },
+  "pbar": {
+    "revision": "226b9ad291d72c6859456d5188f33c932e2e730b",
+    "cache_key": "df770b10686aca29f760cff4cf12f5ed7907cb99"
+  },
+  "cli11": {
+    "revision": "37bb6edc5317e99af72ef48405e65d9ca5218861",
+    "cache_key": "d5a45f08c82ef9c71aab27458710a2319d24bb71"
+  }
+}

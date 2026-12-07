@@ -1,0 +1,1 @@
+PASS corner indexing, dyadic midpoint, eligibility, smear/Hansen, unequal widths, tie, degenerate and nonfinite fallback, filter bounds

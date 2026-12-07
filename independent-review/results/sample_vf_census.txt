@@ -1,0 +1,17 @@
+scene, n_vf, n_positive, M_scene
+chain, 25000, 0, 2.991
+cow-heads, 25000, 0, 1.53
+erleben-cube-cliff-edges, 250, 22, 1.866
+erleben-cube-internal-edges, 250, 21, 1.866
+erleben-sliding-spike, 250, 4, 5.5
+erleben-sliding-wedge, 250, 1, 5.5
+erleben-spike-crack, 250, 6, 1.613
+erleben-spike-hole, 585, 9, 1.714
+erleben-spike-wedge, 250, 14, 1.553
+erleben-spikes, 250, 22, 1.553
+erleben-wedge-crack, 250, 11, 1.643
+erleben-wedges, 250, 14, 1.624
+golf-ball, 25000, 168, 0.25
+mat-twist, 25000, 1, 1
+unit-tests, 250, 124, 2
+total 103085 positives 417 nonexact coords 0

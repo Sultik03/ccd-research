@@ -1,0 +1,4 @@
+restriction,covered,estimated_seconds
+raw fastest finite observed,10908,17.83750844
+same Boolean as fixed DFS,10908,17.837544132
+"published Boolean, conservative if time verified",10716,17.644194052

@@ -1,0 +1,2 @@
+samples=1926000 below_ref=959314 above_ref=965875 worst_rel_low=2.864e-16 (=2.58 u) worst_rel_high=2.898e-16 (=2.61 u)
+auto filter underflows to 0 at M=2^-360

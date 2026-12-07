@@ -1,0 +1,22 @@
+{
+  "Tight-Inclusion": {
+    "commit": "6f84001a790a9d3362b7c13d410037140d83fa2c",
+    "url": "https://github.com/Continuous-Collision-Detection/Tight-Inclusion.git"
+  },
+  "Sample-Queries": {
+    "commit": "a744562c7a842e9eee033fcea290e75a4a8e7b4e",
+    "url": "https://github.com/Continuous-Collision-Detection/Sample-Queries.git"
+  },
+  "Sample-Scalable-CCD-Data": {
+    "commit": "d1de594b017d98b37be67f02f74e541e74804109",
+    "url": "https://github.com/Continuous-Collision-Detection/Sample-Scalable-CCD-Data.git"
+  },
+  "spdlog": {
+    "commit": "ad0e89cbfb4d0c1ce4d097e134eb7be67baebb36",
+    "url": "https://github.com/gabime/spdlog.git"
+  },
+  "eigen": {
+    "url": "https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz",
+    "sha256": "8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72"
+  }
+}

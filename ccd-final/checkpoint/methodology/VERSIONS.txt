@@ -1,0 +1,12 @@
+Tight Inclusion commit: 6f84001a790a9d3362b7c13d410037140d83fa2c (upstream HEAD on 2026-12-06, committed 2026-08-05)
+Repo: https://github.com/Continuous-Collision-Detection/Tight-Inclusion
+Dependencies fetched by CPM (from cmake/recipes at that commit):
+  Eigen 3.4.0 (CPM cache 9cb760a6fcc3143cbb7856ce4548b1cf4b385f2e)
+  spdlog 1.11.0 (CPM cache 3f1a872999ca96ce50003a293cd3768892029aef)
+  CLI11 2.6.2, pbar 226b9ad, CCD-Query-IO efca80c (app only; not used by the harness)
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CMake: cmake version 3.28.3
+Python: Python 3.13.18 (stdlib only)
+OS/CPU: Linux x86_64; Model name: Intel(R) Xeon(R) Processor @ 2.10GHz; FMA supported: yes
+Library flags (Release): CXX_FLAGS = -O3 -DNDEBUG  -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -std=c++17 -fPIC - ...
+Harness flags: -O3 -std=c++17 -DNDEBUG -DNOMINMAX -DSPDLOG_COMPILED_LIB

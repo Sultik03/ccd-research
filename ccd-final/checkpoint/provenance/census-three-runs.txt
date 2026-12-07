@@ -1,0 +1,4 @@
+Decompressed CSV SHA-256
+63da35d6526103275e322502d811d96b120c037c8a82d505955edc4c5c961119 ../kit/results/census.csv.gz
+63da35d6526103275e322502d811d96b120c037c8a82d505955edc4c5c961119 scratch/legacy/kit/results/census.csv.gz
+63da35d6526103275e322502d811d96b120c037c8a82d505955edc4c5c961119 scratch/rebuilt-census/kit/results/census.csv.gz

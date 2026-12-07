@@ -1,0 +1,4 @@
+VF ms=0 6.661338147750939e-15 exact multiple of u: 60
+EE ms=0 6.217248937900877e-15 exact multiple of u: 56
+VF ms>0 7.549516567451064e-15 exact multiple of u: 68
+EE ms>0 7.105427357601002e-15 exact multiple of u: 64

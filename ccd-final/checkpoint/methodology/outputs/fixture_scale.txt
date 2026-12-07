@@ -1,0 +1,10 @@
+ k      M(x)        maxcorner_x     code_filter   paper_filter  code_prunes paper_prunes
+-300   4.7940e-94   -1.3306e-110   7.3395e-295    6.6613e-15       True      False
+ -40   8.8818e-16    -2.4652e-32    4.6673e-60    6.6613e-15       True      False
+ -20   9.3132e-10    -2.5849e-26    5.3810e-42    6.6613e-15       True      False
+   0   9.7656e-04    -2.7105e-20    6.2039e-24    6.6613e-15       True      False
+  10   1.0000e+00    -2.7756e-17    6.6613e-15    6.6613e-15      False      False
+  20   1.0240e+03    -2.8422e-14    6.6613e-15    7.1526e-06       True      False
+  40   1.0737e+09    -2.9802e-08    6.6613e-15    8.2463e+12       True      False
+  60   1.1259e+15    -3.1250e-02    6.6613e-15    9.5074e+30       True      False
+ 100   1.2379e+27    -3.4360e+10    6.6613e-15    1.2637e+67       True      False

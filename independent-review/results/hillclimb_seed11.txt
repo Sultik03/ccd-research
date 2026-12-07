@@ -1,0 +1,9 @@
+restart 0: best 8.4985 u*M
+restart 1: best 6.5075 u*M
+restart 2: best 6.9993 u*M
+restart 3: best 4.7067 u*M
+restart 4: best 3.9899 u*M
+restart 5: best 5.4999 u*M
+restart 6: best 5.2290 u*M
+restart 7: best 10.1702 u*M
+overall best 10.1702 u*M (bound 49u*M)

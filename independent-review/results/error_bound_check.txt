@@ -1,0 +1,13 @@
+VF (source order, exact params)           : E/M <= 49u^1 + 190u^2 + 395u^3 + 512u^4 + 426u^5 + 220u^6 + 64u^7 + 8u^8
+                                            = 49.000000000000021 u ; first-order 49u
+EE (source order, exact params)           : E/M <= 42u^1 + 158u^2 + 278u^3 + 280u^4 + 168u^5 + 56u^6 + 8u^7
+                                            = 42.000000000000014 u ; first-order 42u
+VF (params rounded: numerator > 2^53)     : E/M <= 65u^1 + 320u^2 + 879u^3 + 1580u^4 + 1946u^5 + 1654u^6 + 956u^7 + 360u^8 + 80u^9 + 8u^10
+                                            = 65.000000000000043 u ; first-order 65u
+EE (params rounded: numerator > 2^53)     : E/M <= 58u^1 + 278u^2 + 670u^3 + 1008u^4 + 1008u^5 + 672u^6 + 288u^7 + 72u^8 + 8u^9
+                                            = 58.000000000000028 u ; first-order 58u
+VF (hypothetical FMA in lerp)             : E/M <= 37u^1 + 120u^2 + 209u^3 + 222u^4 + 144u^5 + 52u^6 + 8u^7
+                                            = 37.000000000000014 u ; first-order 37u
+VF (hypothetical FMA in lerp and pt)      : E/M <= 35u^1 + 106u^2 + 169u^3 + 162u^4 + 94u^5 + 30u^6 + 4u^7
+                                            = 35.000000000000014 u ; first-order 35u
+Naive gamma_k term-wise first-order VF bound: 2*4+1*2+8*8+4*6+2*5+1*3 = 111 u (does NOT prove 60u)

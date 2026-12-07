@@ -1,0 +1,7 @@
+scene,frame,queries_byte_identical,labels_byte_identical
+armadillo-rollers,326,1,1
+cloth-ball,92,1,1
+cloth-funnel,227,1,1
+n-body-simulation,18,1,1
+puffer-ball,20,1,1
+rod-twist,3036,1,1

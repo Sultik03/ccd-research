@@ -1,0 +1,15 @@
+README.md: OK
+VERSIONS.txt: OK
+build_and_run.sh: OK
+cex.cpp: OK
+errsim.py: OK
+fixture_scale.py: OK
+midpoint_check.py: OK
+vf_error_poly.py: OK
+outputs/cex.txt: OK
+outputs/errsim_seed1_N20000.txt: OK
+outputs/fixture_scale.txt: OK
+outputs/fma_check.txt: OK
+outputs/fma_check_clean_build.txt: OK
+outputs/midpoint_check.txt: OK
+outputs/vf_error_poly.txt: OK

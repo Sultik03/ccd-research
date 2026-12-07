@@ -1,0 +1,6 @@
+{
+  "url": "https://archive.nyu.edu/bitstream/2451/61519/2/ccd-queries-handcrafted.tar.gz",
+  "sha256": "9cd9b71b91cb3c441bcaff3862a6fad0d51f9842d1446e30939d0a6015a10158",
+  "all_query_records": 55337,
+  "unique_scene_type_geometries": 53146
+}

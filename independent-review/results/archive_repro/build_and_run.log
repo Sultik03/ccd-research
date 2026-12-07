@@ -1,0 +1,212 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using CPM cache folder: /root/.cache/CPM
+-- Performing Test IS_SUPPORTED_-fdiagnostics-color-always
+-- Performing Test IS_SUPPORTED_-fdiagnostics-color-always - Success
+-- Performing Test IS_SUPPORTED_-fcolor-diagnostics
+-- Performing Test IS_SUPPORTED_-fcolor-diagnostics - Failed
+-- Adding global flags: $<$<COMPILE_LANGUAGE:CXX>:-fdiagnostics-color=always>
+-- Third-party: creating target 'Eigen3::Eigen'
+-- Downloading CPM.cmake to /root/.cache/CPM/cpm/CPM_0.38.1.cmake
+-- CPM: Adding package eigen@3.4.0 (3.4.0 to /root/.cache/CPM/eigen/9cb760a6fcc3143cbb7856ce4548b1cf4b385f2e)
+-- Third-party: creating target 'spdlog::spdlog'
+-- CPM: Adding package spdlog@1.11.0 (v1.11.0 to /root/.cache/CPM/spdlog/3f1a872999ca96ce50003a293cd3768892029aef)
+-- Build spdlog: 1.11.0
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Build type: Release
+-- Generating install
+-- Performing Test IS_SUPPORTED_-Wall
+-- Performing Test IS_SUPPORTED_-Wall - Success
+-- Performing Test IS_SUPPORTED_-Wextra
+-- Performing Test IS_SUPPORTED_-Wextra - Success
+-- Performing Test IS_SUPPORTED_-pedantic
+-- Performing Test IS_SUPPORTED_-pedantic - Success
+-- Performing Test IS_SUPPORTED_-Wunused
+-- Performing Test IS_SUPPORTED_-Wunused - Success
+-- Performing Test IS_SUPPORTED_-Wno-long-long
+-- Performing Test IS_SUPPORTED_-Wno-long-long - Success
+-- Performing Test IS_SUPPORTED_-Wpointer-arith
+-- Performing Test IS_SUPPORTED_-Wpointer-arith - Success
+-- Performing Test IS_SUPPORTED_-Wformat-2
+-- Performing Test IS_SUPPORTED_-Wformat-2 - Success
+-- Performing Test IS_SUPPORTED_-Wno-maybe-uninitialized
+-- Performing Test IS_SUPPORTED_-Wno-maybe-uninitialized - Success
+-- Performing Test IS_SUPPORTED_-Wuninitialized
+-- Performing Test IS_SUPPORTED_-Wuninitialized - Success
+-- Performing Test IS_SUPPORTED_-Wcast-qual
+-- Performing Test IS_SUPPORTED_-Wcast-qual - Success
+-- Performing Test IS_SUPPORTED_-Wmissing-noreturn
+-- Performing Test IS_SUPPORTED_-Wmissing-noreturn - Success
+-- Performing Test IS_SUPPORTED_-Wmissing-format-attribute
+-- Performing Test IS_SUPPORTED_-Wmissing-format-attribute - Success
+-- Performing Test IS_SUPPORTED_-Wredundant-decls
+-- Performing Test IS_SUPPORTED_-Wredundant-decls - Success
+-- Performing Test IS_SUPPORTED_-Werror-implicit
+-- Performing Test IS_SUPPORTED_-Werror-implicit - Failed
+-- Performing Test IS_SUPPORTED_-Werror-nonnull
+-- Performing Test IS_SUPPORTED_-Werror-nonnull - Success
+-- Performing Test IS_SUPPORTED_-Werror-init-self
+-- Performing Test IS_SUPPORTED_-Werror-init-self - Success
+-- Performing Test IS_SUPPORTED_-Werror-main
+-- Performing Test IS_SUPPORTED_-Werror-main - Success
+-- Performing Test IS_SUPPORTED_-Werror-missing-braces
+-- Performing Test IS_SUPPORTED_-Werror-missing-braces - Success
+-- Performing Test IS_SUPPORTED_-Werror-sequence-point
+-- Performing Test IS_SUPPORTED_-Werror-sequence-point - Success
+-- Performing Test IS_SUPPORTED_-Werror-return-type
+-- Performing Test IS_SUPPORTED_-Werror-return-type - Success
+-- Performing Test IS_SUPPORTED_-Werror-trigraphs
+-- Performing Test IS_SUPPORTED_-Werror-trigraphs - Success
+-- Performing Test IS_SUPPORTED_-Werror-array-bounds
+-- Performing Test IS_SUPPORTED_-Werror-array-bounds - Success
+-- Performing Test IS_SUPPORTED_-Werror-write-strings
+-- Performing Test IS_SUPPORTED_-Werror-write-strings - Success
+-- Performing Test IS_SUPPORTED_-Werror-address
+-- Performing Test IS_SUPPORTED_-Werror-address - Success
+-- Performing Test IS_SUPPORTED_-Werror-int-to-pointer-cast
+-- Performing Test IS_SUPPORTED_-Werror-int-to-pointer-cast - Success
+-- Performing Test IS_SUPPORTED_-Werror-pointer-to-int-cast
+-- Performing Test IS_SUPPORTED_-Werror-pointer-to-int-cast - Failed
+-- Performing Test IS_SUPPORTED_-Wno-unused-variable
+-- Performing Test IS_SUPPORTED_-Wno-unused-variable - Success
+-- Performing Test IS_SUPPORTED_-Wno-unused-but-set-variable
+-- Performing Test IS_SUPPORTED_-Wno-unused-but-set-variable - Success
+-- Performing Test IS_SUPPORTED_-Wno-unused-parameter
+-- Performing Test IS_SUPPORTED_-Wno-unused-parameter - Success
+-- Performing Test IS_SUPPORTED_-Wno-old-style-cast
+-- Performing Test IS_SUPPORTED_-Wno-old-style-cast - Success
+-- Performing Test IS_SUPPORTED_-Wshadow
+-- Performing Test IS_SUPPORTED_-Wshadow - Success
+-- Performing Test IS_SUPPORTED_-Wstrict-null-sentinel
+-- Performing Test IS_SUPPORTED_-Wstrict-null-sentinel - Success
+-- Performing Test IS_SUPPORTED_-Woverloaded-virtual
+-- Performing Test IS_SUPPORTED_-Woverloaded-virtual - Success
+-- Performing Test IS_SUPPORTED_-Wsign-promo
+-- Performing Test IS_SUPPORTED_-Wsign-promo - Success
+-- Performing Test IS_SUPPORTED_-Wstack-protector
+-- Performing Test IS_SUPPORTED_-Wstack-protector - Success
+-- Performing Test IS_SUPPORTED_-Wstrict-aliasing
+-- Performing Test IS_SUPPORTED_-Wstrict-aliasing - Success
+-- Performing Test IS_SUPPORTED_-Wstrict-aliasing-2
+-- Performing Test IS_SUPPORTED_-Wstrict-aliasing-2 - Success
+-- Performing Test IS_SUPPORTED_-Wswitch
+-- Performing Test IS_SUPPORTED_-Wswitch - Success
+-- Performing Test IS_SUPPORTED_-Wswitch-unreachable
+-- Performing Test IS_SUPPORTED_-Wswitch-unreachable - Success
+-- Performing Test IS_SUPPORTED_-Wcast-align
+-- Performing Test IS_SUPPORTED_-Wcast-align - Success
+-- Performing Test IS_SUPPORTED_-Wdisabled-optimization
+-- Performing Test IS_SUPPORTED_-Wdisabled-optimization - Success
+-- Performing Test IS_SUPPORTED_-Winvalid-pch
+-- Performing Test IS_SUPPORTED_-Winvalid-pch - Success
+-- Performing Test IS_SUPPORTED_-Wpacked
+-- Performing Test IS_SUPPORTED_-Wpacked - Success
+-- Performing Test IS_SUPPORTED_-Wno-padded
+-- Performing Test IS_SUPPORTED_-Wno-padded - Success
+-- Performing Test IS_SUPPORTED_-Wstrict-overflow
+-- Performing Test IS_SUPPORTED_-Wstrict-overflow - Success
+-- Performing Test IS_SUPPORTED_-Wstrict-overflow-2
+-- Performing Test IS_SUPPORTED_-Wstrict-overflow-2 - Success
+-- Performing Test IS_SUPPORTED_-Wctor-dtor-privacy
+-- Performing Test IS_SUPPORTED_-Wctor-dtor-privacy - Success
+-- Performing Test IS_SUPPORTED_-Wlogical-op
+-- Performing Test IS_SUPPORTED_-Wlogical-op - Success
+-- Performing Test IS_SUPPORTED_-Wnoexcept
+-- Performing Test IS_SUPPORTED_-Wnoexcept - Success
+-- Performing Test IS_SUPPORTED_-Wnon-virtual-dtor
+-- Performing Test IS_SUPPORTED_-Wnon-virtual-dtor - Success
+-- Performing Test IS_SUPPORTED_-Wdelete-non-virtual-dtor
+-- Performing Test IS_SUPPORTED_-Wdelete-non-virtual-dtor - Success
+-- Performing Test IS_SUPPORTED_-Werror-non-virtual-dtor
+-- Performing Test IS_SUPPORTED_-Werror-non-virtual-dtor - Success
+-- Performing Test IS_SUPPORTED_-Werror-delete-non-virtual-dtor
+-- Performing Test IS_SUPPORTED_-Werror-delete-non-virtual-dtor - Success
+-- Performing Test IS_SUPPORTED_-Wno-sign-compare
+-- Performing Test IS_SUPPORTED_-Wno-sign-compare - Success
+-- Performing Test IS_SUPPORTED_-Wnull-dereference
+-- Performing Test IS_SUPPORTED_-Wnull-dereference - Success
+-- Performing Test IS_SUPPORTED_-fdelete-null-pointer-checks
+-- Performing Test IS_SUPPORTED_-fdelete-null-pointer-checks - Success
+-- Performing Test IS_SUPPORTED_-Wduplicated-cond
+-- Performing Test IS_SUPPORTED_-Wduplicated-cond - Success
+-- Performing Test IS_SUPPORTED_-Wmisleading-indentation
+-- Performing Test IS_SUPPORTED_-Wmisleading-indentation - Success
+-- Performing Test IS_SUPPORTED_-fno-omit-frame-pointer
+-- Performing Test IS_SUPPORTED_-fno-omit-frame-pointer - Success
+-- Performing Test IS_SUPPORTED_-fno-optimize-sibling-calls
+-- Performing Test IS_SUPPORTED_-fno-optimize-sibling-calls - Success
+-- Searching for AVX...
+-- Using CPU native flags for AVX optimization:  -march=native
+-- Performing Test DETECTED_AVX_20
+-- Performing Test DETECTED_AVX_20 - Success
+-- Performing Test DETECTED_AVX_10
+-- Performing Test DETECTED_AVX_10 - Success
+-- Performing Test HAS_FLAG__mno_avx512f
+-- Performing Test HAS_FLAG__mno_avx512f - Success
+-- Performing Test HAS_FLAG__mno_avx512pf
+-- Performing Test HAS_FLAG__mno_avx512pf - Success
+-- Performing Test HAS_FLAG__mno_avx512er
+-- Performing Test HAS_FLAG__mno_avx512er - Success
+-- Performing Test HAS_FLAG__mno_avx512cd
+-- Performing Test HAS_FLAG__mno_avx512cd - Success
+--   Found AVX 2.0 extensions, using flags:  -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd
+-- Third-party: creating target 'pbar::pbar'
+-- CPM: Adding package pbar@0 (226b9ad291d72c6859456d5188f33c932e2e730b to /root/.cache/CPM/pbar/df770b10686aca29f760cff4cf12f5ed7907cb99)
+-- Third-party: creating target 'CLI11::CLI11'
+-- CPM: Adding package CLI11@2.6.2 (v2.6.2 to /root/.cache/CPM/cli11/d5a45f08c82ef9c71aab27458710a2319d24bb71)
+-- Configuring done (14.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/work/repro1/build
+[  7%] Building CXX object _deps/spdlog-build/CMakeFiles/spdlog.dir/src/file_sinks.cpp.o
+[ 14%] Building CXX object _deps/spdlog-build/CMakeFiles/spdlog.dir/src/spdlog.cpp.o
+[ 21%] Building CXX object _deps/spdlog-build/CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o
+[ 28%] Building CXX object _deps/spdlog-build/CMakeFiles/spdlog.dir/src/color_sinks.cpp.o
+[ 35%] Building CXX object _deps/spdlog-build/CMakeFiles/spdlog.dir/src/async.cpp.o
+[ 42%] Building CXX object _deps/spdlog-build/CMakeFiles/spdlog.dir/src/cfg.cpp.o
+[ 50%] Building CXX object _deps/spdlog-build/CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o
+[ 57%] Linking CXX static library libspdlog.a
+[ 57%] Built target spdlog
+[ 64%] Building CXX object CMakeFiles/tight_inclusion.dir/src/tight_inclusion/avx.cpp.o
+[ 71%] Building CXX object CMakeFiles/tight_inclusion.dir/src/tight_inclusion/ccd.cpp.o
+[ 85%] Building CXX object CMakeFiles/tight_inclusion.dir/src/tight_inclusion/interval.cpp.o
+[ 85%] Building CXX object CMakeFiles/tight_inclusion.dir/src/tight_inclusion/interval_root_finder.cpp.o
+[ 92%] Building CXX object CMakeFiles/tight_inclusion.dir/src/tight_inclusion/logger.cpp.o
+[100%] Linking CXX static library libtight_inclusion.a
+[100%] Built target tight_inclusion
+k   M         auto_hit auto_toi        paperEq5_hit paper_toi    linear50uM_hit lin_toi
+-300 4.794e-94 0 inf   1 0   1 0.49951171875
+ -40 8.882e-16 0 inf   1 0   1 0.49951171875
+ -20 9.313e-10 0 inf   1 0.49951171875   1 0.49951171875
+   0 9.766e-04 0 inf   1 0.49951171875   1 0.49951171875
+  10 1.000e+00 1 0.49951171875   1 0.49951171875   1 0.49951171875
+  20 1.024e+03 0 inf   1 0.49951171875   1 0.49951171875
+  40 1.074e+09 0 inf   1 0   1 0.49951171875
+  60 1.126e+15 0 inf   1 0   1 0.49951171875
+ 100 1.238e+27 0 inf   1 0   1 0.49951171875
+ k      M(x)        maxcorner_x     code_filter   paper_filter  code_prunes paper_prunes
+-300   4.7940e-94   -1.3306e-110   7.3395e-295    6.6613e-15       True      False
+ -40   8.8818e-16    -2.4652e-32    4.6673e-60    6.6613e-15       True      False
+ -20   9.3132e-10    -2.5849e-26    5.3810e-42    6.6613e-15       True      False
+   0   9.7656e-04    -2.7105e-20    6.2039e-24    6.6613e-15       True      False
+  10   1.0000e+00    -2.7756e-17    6.6613e-15    6.6613e-15      False      False
+  20   1.0240e+03    -2.8422e-14    6.6613e-15    7.1526e-06       True      False
+  40   1.0737e+09    -2.9802e-08    6.6613e-15    8.2463e+12       True      False
+  60   1.1259e+15    -3.1250e-02    6.6613e-15    9.5074e+30       True      False
+ 100   1.2379e+27    -3.4360e+10    6.6613e-15    1.2637e+67       True      False
+max observed error / (u*M): {'vf': 5.5662222011336135, 'ee': 3.5808912459076936}  paper constants in units of u: VF 60.0 EE 56.0
+exact midpoint identity holds: True  max float |avg - direct| = 8.881784197001252e-16
+VF: E/M <= 49u^1 + 190u^2 + 395u^3 + 512u^4 + 426u^5 + 220u^6 + 64u^7 + 8u^8
+    = 49.000000000000021 u
+EE: E/M <= 42u^1 + 158u^2 + 278u^3 + 280u^4 + 168u^5 + 56u^6 + 8u^7
+    = 42.000000000000014 u
+FMA instructions in avx.cpp.o: 0
+
+real	0m31.071s
+user	0m34.765s
+sys	0m4.538s

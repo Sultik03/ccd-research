@@ -1,0 +1,13 @@
+derived/portfolio.cpp: In function ‘int main(int, char**)’:
+derived/portfolio.cpp:44:35: warning: ignoring return value of ‘std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::at(size_type) [with _Tp = Input; _Alloc = std::allocator<Input>; reference = Input&; size_type = long unsigned int]’, declared with attribute ‘nodiscard’ [-Wunused-result]
+   44 |     for(int i;list>>i;) {inputs.at(i);idx.push_back(i);}
+      |                          ~~~~~~~~~^~~
+In file included from /usr/include/c++/14/vector:66,
+                 from /usr/include/c++/14/functional:64,
+                 from eigen-3.4.0/Eigen/Core:85,
+                 from Tight-Inclusion/src/tight_inclusion/interval.hpp:6,
+                 from Tight-Inclusion/src/tight_inclusion/ccd.hpp:4,
+                 from derived/portfolio.cpp:1:
+/usr/include/c++/14/bits/stl_vector.h:1180:7: note: declared here
+ 1180 |       at(size_type __n)
+      |       ^~

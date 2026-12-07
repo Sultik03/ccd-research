@@ -1,0 +1,86 @@
+[
+{
+  "directory": "/workspace/work/ccd-selection/build",
+  "command": "/usr/bin/c++ -DNOMINMAX -DSPDLOG_COMPILED_LIB -I/workspace/work/ccd-selection/external/Tight-Inclusion/src -I/workspace/work/spdlog/include -isystem /workspace/work/eigen-3.4.0 -O3 -DNDEBUG -std=c++17 -mavx2 -o CMakeFiles/ccd_bench.dir/src/bench.cpp.o -c /workspace/work/ccd-selection/src/bench.cpp",
+  "file": "/workspace/work/ccd-selection/src/bench.cpp",
+  "output": "CMakeFiles/ccd_bench.dir/src/bench.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build",
+  "command": "/usr/bin/c++ -DNOMINMAX -DSPDLOG_COMPILED_LIB -I/workspace/work/ccd-selection/external/Tight-Inclusion/src -I/workspace/work/spdlog/include -isystem /workspace/work/eigen-3.4.0 -O3 -DNDEBUG -std=c++17 -mavx2 -o CMakeFiles/ccd_selector.dir/src/selector.cpp.o -c /workspace/work/ccd-selection/src/selector.cpp",
+  "file": "/workspace/work/ccd-selection/src/selector.cpp",
+  "output": "CMakeFiles/ccd_selector.dir/src/selector.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/spdlog",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/workspace/work/spdlog/include -O3 -DNDEBUG -std=c++17 -o CMakeFiles/spdlog.dir/src/spdlog.cpp.o -c /workspace/work/spdlog/src/spdlog.cpp",
+  "file": "/workspace/work/spdlog/src/spdlog.cpp",
+  "output": "spdlog/CMakeFiles/spdlog.dir/src/spdlog.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/spdlog",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/workspace/work/spdlog/include -O3 -DNDEBUG -std=c++17 -o CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o -c /workspace/work/spdlog/src/stdout_sinks.cpp",
+  "file": "/workspace/work/spdlog/src/stdout_sinks.cpp",
+  "output": "spdlog/CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/spdlog",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/workspace/work/spdlog/include -O3 -DNDEBUG -std=c++17 -o CMakeFiles/spdlog.dir/src/color_sinks.cpp.o -c /workspace/work/spdlog/src/color_sinks.cpp",
+  "file": "/workspace/work/spdlog/src/color_sinks.cpp",
+  "output": "spdlog/CMakeFiles/spdlog.dir/src/color_sinks.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/spdlog",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/workspace/work/spdlog/include -O3 -DNDEBUG -std=c++17 -o CMakeFiles/spdlog.dir/src/file_sinks.cpp.o -c /workspace/work/spdlog/src/file_sinks.cpp",
+  "file": "/workspace/work/spdlog/src/file_sinks.cpp",
+  "output": "spdlog/CMakeFiles/spdlog.dir/src/file_sinks.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/spdlog",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/workspace/work/spdlog/include -O3 -DNDEBUG -std=c++17 -o CMakeFiles/spdlog.dir/src/async.cpp.o -c /workspace/work/spdlog/src/async.cpp",
+  "file": "/workspace/work/spdlog/src/async.cpp",
+  "output": "spdlog/CMakeFiles/spdlog.dir/src/async.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/spdlog",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/workspace/work/spdlog/include -O3 -DNDEBUG -std=c++17 -o CMakeFiles/spdlog.dir/src/cfg.cpp.o -c /workspace/work/spdlog/src/cfg.cpp",
+  "file": "/workspace/work/spdlog/src/cfg.cpp",
+  "output": "spdlog/CMakeFiles/spdlog.dir/src/cfg.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/spdlog",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/workspace/work/spdlog/include -O3 -DNDEBUG -std=c++17 -o CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o -c /workspace/work/spdlog/src/bundled_fmtlib_format.cpp",
+  "file": "/workspace/work/spdlog/src/bundled_fmtlib_format.cpp",
+  "output": "spdlog/CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/ti",
+  "command": "/usr/bin/c++ -DNOMINMAX -DSPDLOG_COMPILED_LIB -I/workspace/work/ccd-selection/external/Tight-Inclusion/src -I/workspace/work/spdlog/include -isystem /workspace/work/eigen-3.4.0 -O3 -DNDEBUG  -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -std=c++17 -fPIC -fdiagnostics-color=always -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -Wall -Wextra -pedantic -Wunused -Wno-long-long -Wpointer-arith -Wformat=2 -Wno-maybe-uninitialized -Wuninitialized -Wcast-qual -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-old-style-cast -Wshadow -Wstrict-null-sentinel -Woverloaded-virtual -Wsign-promo -Wstack-protector -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-unreachable -Wcast-align -Wdisabled-optimization -Winvalid-pch -Wpacked -Wno-padded -Wstrict-overflow -Wstrict-overflow=2 -Wctor-dtor-privacy -Wlogical-op -Wnoexcept -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Werror=non-virtual-dtor -Werror=delete-non-virtual-dtor -Wno-sign-compare -Wnull-dereference -fdelete-null-pointer-checks -Wduplicated-cond -Wmisleading-indentation -fno-omit-frame-pointer -fno-optimize-sibling-calls -o CMakeFiles/tight_inclusion.dir/src/tight_inclusion/avx.cpp.o -c /workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/avx.cpp",
+  "file": "/workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/avx.cpp",
+  "output": "ti/CMakeFiles/tight_inclusion.dir/src/tight_inclusion/avx.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/ti",
+  "command": "/usr/bin/c++ -DNOMINMAX -DSPDLOG_COMPILED_LIB -I/workspace/work/ccd-selection/external/Tight-Inclusion/src -I/workspace/work/spdlog/include -isystem /workspace/work/eigen-3.4.0 -O3 -DNDEBUG  -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -std=c++17 -fPIC -fdiagnostics-color=always -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -Wall -Wextra -pedantic -Wunused -Wno-long-long -Wpointer-arith -Wformat=2 -Wno-maybe-uninitialized -Wuninitialized -Wcast-qual -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-old-style-cast -Wshadow -Wstrict-null-sentinel -Woverloaded-virtual -Wsign-promo -Wstack-protector -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-unreachable -Wcast-align -Wdisabled-optimization -Winvalid-pch -Wpacked -Wno-padded -Wstrict-overflow -Wstrict-overflow=2 -Wctor-dtor-privacy -Wlogical-op -Wnoexcept -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Werror=non-virtual-dtor -Werror=delete-non-virtual-dtor -Wno-sign-compare -Wnull-dereference -fdelete-null-pointer-checks -Wduplicated-cond -Wmisleading-indentation -fno-omit-frame-pointer -fno-optimize-sibling-calls -o CMakeFiles/tight_inclusion.dir/src/tight_inclusion/ccd.cpp.o -c /workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/ccd.cpp",
+  "file": "/workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/ccd.cpp",
+  "output": "ti/CMakeFiles/tight_inclusion.dir/src/tight_inclusion/ccd.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/ti",
+  "command": "/usr/bin/c++ -DNOMINMAX -DSPDLOG_COMPILED_LIB -I/workspace/work/ccd-selection/external/Tight-Inclusion/src -I/workspace/work/spdlog/include -isystem /workspace/work/eigen-3.4.0 -O3 -DNDEBUG  -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -std=c++17 -fPIC -fdiagnostics-color=always -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -Wall -Wextra -pedantic -Wunused -Wno-long-long -Wpointer-arith -Wformat=2 -Wno-maybe-uninitialized -Wuninitialized -Wcast-qual -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-old-style-cast -Wshadow -Wstrict-null-sentinel -Woverloaded-virtual -Wsign-promo -Wstack-protector -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-unreachable -Wcast-align -Wdisabled-optimization -Winvalid-pch -Wpacked -Wno-padded -Wstrict-overflow -Wstrict-overflow=2 -Wctor-dtor-privacy -Wlogical-op -Wnoexcept -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Werror=non-virtual-dtor -Werror=delete-non-virtual-dtor -Wno-sign-compare -Wnull-dereference -fdelete-null-pointer-checks -Wduplicated-cond -Wmisleading-indentation -fno-omit-frame-pointer -fno-optimize-sibling-calls -o CMakeFiles/tight_inclusion.dir/src/tight_inclusion/interval_root_finder.cpp.o -c /workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/interval_root_finder.cpp",
+  "file": "/workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/interval_root_finder.cpp",
+  "output": "ti/CMakeFiles/tight_inclusion.dir/src/tight_inclusion/interval_root_finder.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/ti",
+  "command": "/usr/bin/c++ -DNOMINMAX -DSPDLOG_COMPILED_LIB -I/workspace/work/ccd-selection/external/Tight-Inclusion/src -I/workspace/work/spdlog/include -isystem /workspace/work/eigen-3.4.0 -O3 -DNDEBUG  -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -std=c++17 -fPIC -fdiagnostics-color=always -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -Wall -Wextra -pedantic -Wunused -Wno-long-long -Wpointer-arith -Wformat=2 -Wno-maybe-uninitialized -Wuninitialized -Wcast-qual -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-old-style-cast -Wshadow -Wstrict-null-sentinel -Woverloaded-virtual -Wsign-promo -Wstack-protector -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-unreachable -Wcast-align -Wdisabled-optimization -Winvalid-pch -Wpacked -Wno-padded -Wstrict-overflow -Wstrict-overflow=2 -Wctor-dtor-privacy -Wlogical-op -Wnoexcept -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Werror=non-virtual-dtor -Werror=delete-non-virtual-dtor -Wno-sign-compare -Wnull-dereference -fdelete-null-pointer-checks -Wduplicated-cond -Wmisleading-indentation -fno-omit-frame-pointer -fno-optimize-sibling-calls -o CMakeFiles/tight_inclusion.dir/src/tight_inclusion/interval.cpp.o -c /workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/interval.cpp",
+  "file": "/workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/interval.cpp",
+  "output": "ti/CMakeFiles/tight_inclusion.dir/src/tight_inclusion/interval.cpp.o"
+},
+{
+  "directory": "/workspace/work/ccd-selection/build/ti",
+  "command": "/usr/bin/c++ -DNOMINMAX -DSPDLOG_COMPILED_LIB -I/workspace/work/ccd-selection/external/Tight-Inclusion/src -I/workspace/work/spdlog/include -isystem /workspace/work/eigen-3.4.0 -O3 -DNDEBUG  -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -std=c++17 -fPIC -fdiagnostics-color=always -march=native -mavx2 -mno-avx512f -mno-avx512pf -mno-avx512er -mno-avx512cd -Wall -Wextra -pedantic -Wunused -Wno-long-long -Wpointer-arith -Wformat=2 -Wno-maybe-uninitialized -Wuninitialized -Wcast-qual -Wmissing-noreturn -Wmissing-format-attribute -Wredundant-decls -Werror=nonnull -Werror=init-self -Werror=main -Werror=missing-braces -Werror=sequence-point -Werror=return-type -Werror=trigraphs -Werror=array-bounds -Werror=write-strings -Werror=address -Werror=int-to-pointer-cast -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-old-style-cast -Wshadow -Wstrict-null-sentinel -Woverloaded-virtual -Wsign-promo -Wstack-protector -Wstrict-aliasing -Wstrict-aliasing=2 -Wswitch -Wswitch-unreachable -Wcast-align -Wdisabled-optimization -Winvalid-pch -Wpacked -Wno-padded -Wstrict-overflow -Wstrict-overflow=2 -Wctor-dtor-privacy -Wlogical-op -Wnoexcept -Wnon-virtual-dtor -Wdelete-non-virtual-dtor -Werror=non-virtual-dtor -Werror=delete-non-virtual-dtor -Wno-sign-compare -Wnull-dereference -fdelete-null-pointer-checks -Wduplicated-cond -Wmisleading-indentation -fno-omit-frame-pointer -fno-optimize-sibling-calls -o CMakeFiles/tight_inclusion.dir/src/tight_inclusion/logger.cpp.o -c /workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/logger.cpp",
+  "file": "/workspace/work/ccd-selection/external/Tight-Inclusion/src/tight_inclusion/logger.cpp",
+  "output": "ti/CMakeFiles/tight_inclusion.dir/src/tight_inclusion/logger.cpp.o"
+}
+]

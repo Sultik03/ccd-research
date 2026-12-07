@@ -1,0 +1,14 @@
+source	url	use
+CCD project	https://continuous-collision-detection.github.io/	Official project index and datasets
+NYU collection	https://archive.nyu.edu/handle/2451/61518	Benchmark collection including handcrafted, simulation and TOI datasets
+NYU handcrafted	https://archive.nyu.edu/handle/2451/61519	Direct archive downloaded and cross-checked by exact binary64 geometry and label
+NYU simulations	https://archive.nyu.edu/handle/2451/61520	Original simulation collection
+Wang et al.	https://continuous-collision-detection.github.io/tight_inclusion/	Inclusion method, multi-affine extrema and equation (5) floating error bound
+2021 sample data	https://github.com/Continuous-Collision-Detection/Sample-Queries/tree/a744562c7a842e9eee033fcea290e75a4a8e7b4e	Pinned rational coordinates and repeated Boolean labels
+Scalable sample data	https://github.com/Continuous-Collision-Detection/Sample-Scalable-CCD-Data/tree/d1de594b017d98b37be67f02f74e541e74804109	Pinned rational inputs, MMA Boolean files and WXF time roots
+Scalable dataset	https://archive.nyu.edu/handle/2451/74508	Parent record for six newer simulation scenes
+Public API	https://github.com/Continuous-Collision-Detection/Tight-Inclusion/blob/6f84001a790a9d3362b7c13d410037140d83fa2c/src/tight_inclusion/ccd.hpp	Default enum and method contracts
+Dispatcher	https://github.com/Continuous-Collision-Detection/Tight-Inclusion/blob/6f84001a790a9d3362b7c13d410037140d83fa2c/src/tight_inclusion/ccd.cpp#L224	Legacy DFS early return
+Root finder	https://github.com/Continuous-Collision-Detection/Tight-Inclusion/blob/6f84001a790a9d3362b7c13d410037140d83fa2c/src/tight_inclusion/interval_root_finder.cpp#L218	Legacy priority ordering, inclusion test, stopping and numerical filter
+Dyadic representation	https://github.com/Continuous-Collision-Detection/Tight-Inclusion/blob/6f84001a790a9d3362b7c13d410037140d83fa2c/src/tight_inclusion/interval.cpp	Finite integer representation and assertions
+C++ priority queue	https://eel.is/c++draft/priority.queue	Strict weak ordering precondition for a comparator

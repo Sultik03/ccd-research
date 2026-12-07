@@ -1,0 +1,25 @@
+Feasibility protocol written before solver runs.
+Primary: current CPU default (bucket DFS), double, ms=0, tolerance=1e-6, tmax=1,
+automatic per-query filter, no_zero_toi=false, max_itr=1,000,000.
+Audit six NYU archives; draw a fixed simple random sample of up to 2,048 query
+indices without replacement per scene, sorted by numeric frame then row.
+Independent RNG seed 20261203 + alphabetical scene number. Up to 16 additional
+uniformly selected true cases per scene for TOI only; no positive enrichment
+in throughput. Sample legacy handcrafted (erleben-* and unit-tests if present)
+up to 8 queries per VF file, seed 20261203. Report separately.
+Hard = at least 128 main predicate calls on the primary baseline.
+Hold out cloth-ball, puffer-ball and rod-twist for separate reporting. No fitted
+model or threshold selection. Report all scenes, plus held-out hard results.
+Compare unmodified default and BFS, baseline instrument parity, forced legal
+root t/u/v then baseline, 2x time or 2x both spatial scores throughout, greedy
+one-level child survivor lookahead (baseline on ties), and shadow linear
+inference using actual node states. Archive raw per-query outcomes. Compare
+scan cost and timing separately. Original default, cheap analytic alternatives,
+lookahead, and shadow on paired warmed randomized blocks (7 repetitions).
+Decision gate: >=10% held-out hard runtime gain and <=2% aggregate slowdown
+for a deployable method relevant to learning; zero observed missed contacts,
+no late verified TOI and no increase in false positives for the candidate.
+Oracle estimates must identify exactly which actions they bound. An oracle-only
+win does not justify a complete project without evidence that benefits can be
+captured cheaply. Failure to establish the gate supports NO-GO for full training
+now; distinguish evidence of missing performance from a universal impossibility.

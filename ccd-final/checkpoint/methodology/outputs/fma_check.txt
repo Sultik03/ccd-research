@@ -1,0 +1,5 @@
+avx.cpp.o FMA count: 0
+interval_root_finder.cpp.o FMA count: 60
+ccd.cpp.o FMA count: 0
+  1 0000000000000000 <fmt::v9::appender fmt::v9::detail::write<char, fmt::v9::appender, long double, 0>(fmt::v9::appender, long double, fmt::v9::basic_format_specs<char>, fmt::v9::detail::locale_ref)>:
+  59 0000000000004370 <ticcd::get_numerical_error(std::vector<Eigen::Matrix<double, 3, 1, 0, 3, 1>, std::allocator<Eigen::Matrix<double, 3, 1, 0, 3, 1> > > const&, bool, bool)>:

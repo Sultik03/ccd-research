@@ -1,0 +1,46 @@
+{
+  "ccd-p2/data/input.bin": {
+    "bytes": 4367776,
+    "sha256": "6bd745afc8d8c93a11801ca78be22aef72e7d70ec8c5f6ace94ff01ce2d7304a"
+  },
+  "ccd-p2/data/metadata.csv": {
+    "bytes": 2885194,
+    "sha256": "b9a386ae92a035c77033b513abcfab4e132b740058a2c5f7aac57172e7ef0262"
+  },
+  "ccd-ml/data/cohort.csv.gz": {
+    "bytes": 2232810,
+    "sha256": "eedbe19b520347309f11f68c0128dc40d947e0aa0e700e33e1d7f7a90536a162"
+  },
+  "ccd-ml/data/enrollment.csv.gz": {
+    "bytes": 2220591,
+    "sha256": "cc3e2942de873f698f95eb586dfefebdce2f2eb0433b369dcd1329ab452fdbeb"
+  },
+  "archives/armadillo-rollers.tar.gz": {
+    "bytes": 245015887,
+    "sha256": "27c7fb7349e5498f0652720bbda2b77b4ed6a7fce7797d731a5dad25b4d30037"
+  },
+  "archives/cloth-ball.tar.gz": {
+    "bytes": 317747290,
+    "sha256": "7f2872c350f1a2176974dad1547a131a0e26a7e6b2c1ef0a3376fe1d84c59442"
+  },
+  "archives/cloth-funnel.tar.gz": {
+    "bytes": 108956110,
+    "sha256": "0fd949520240d7ad23200266d5b5bcf06d876c71bbe62923a1cd58b1918ba459"
+  },
+  "archives/eigen.tar.gz": {
+    "bytes": 2705005,
+    "sha256": "8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72"
+  },
+  "archives/n-body-simulation.tar.gz": {
+    "bytes": 561078239,
+    "sha256": "19ec7a4865309daa04c5f81a34bce6b473e6c4c8e1f71bc2241e4f232f5d90ab"
+  },
+  "archives/puffer-ball.tar.gz": {
+    "bytes": 835698476,
+    "sha256": "5b2d06095a065944ca8ba465c9f2f2f3cb6cc12624a8e856c37d185280f89ae3"
+  },
+  "archives/rod-twist.tar.gz": {
+    "bytes": 252475210,
+    "sha256": "1e7e24b33a710a01c1d8d26c9591b7fc47d96ec0013f0100a073e4173ef95d52"
+  }
+}

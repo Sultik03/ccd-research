@@ -1,0 +1,1 @@
+max observed error / (u*M): {'vf': 5.5662222011336135, 'ee': 3.5808912459076936}  paper constants in units of u: VF 60.0 EE 56.0

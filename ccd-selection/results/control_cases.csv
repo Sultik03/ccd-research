@@ -1,0 +1,10 @@
+id,name,type
+0,previous_vertex_contact,vf
+1,interior,ee
+2,initial,ee
+3,endpoint,ee
+4,miss,ee
+5,interior,vf
+6,initial,vf
+7,endpoint,vf
+8,miss,vf

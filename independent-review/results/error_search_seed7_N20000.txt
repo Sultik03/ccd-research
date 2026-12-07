@@ -1,0 +1,16 @@
+seed=7 N/strategy=20000
+kind strategy       max err/(uM)  >49uM  >65uM  >paper  >auto      n
+VF  random               6.6864      0      0       0  18236  20000
+VF  M~1 deep             7.6273      0      0       0   1181  20000
+VF  M~1 near1           15.2117      0      0       0   2217  20000
+VF  cancel deep         10.7933      0      0       0   1440  20000
+VF  cancel near1        26.0232      0      0       0   2621  20000
+VF  full shallow         7.5418      0      0       0    914  20000
+EE  random               4.4652      0      0       0  18247  20000
+EE  M~1 deep             6.5140      0      0       0   1087  20000
+EE  M~1 near1            8.6242      0      0       0   1724  20000
+EE  cancel deep          8.4825      0      0       0   1325  20000
+EE  cancel near1        11.6076      0      0       0   2129  20000
+EE  full shallow         5.0303      0      0       0    888  20000
+overall worst: ('VF', 'cancel near1') 26.023164440547745
+worst input (hex coords; params): ['-0x1.0b1daea051486p+0', '-0x1.0b1db0156e149p+0', '0x1.0b1db08ad805bp+0', '0x1.0b1db08b464c3p+0', '0x1.0b1db08b4623bp+0', '0x1.0b1db08b45b58p+0', '-0x1.0b1db08b1137ap+0', '-0x1.0b1db07f938e2p+0'] ((35184372088021, 35184372088832), (134217519, 134217728), (281474976710524, 281474976710656))

@@ -1,0 +1,29 @@
+g++ [-O3 -march=native -std=c++17]: FMA=0 div=24
+g++ [-O3 -march=native -std=gnu++17]: FMA=0 div=24
+g++ [-O3 -march=native -std=c++17 -ffp-contract=fast]: FMA=0 div=24
+g++ [-O3 -march=native -std=c++17 -ffp-contract=off]: FMA=0 div=24
+g++ [-O3 -march=native -std=c++17 -ffast-math]: FMA=16 div=12
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+6 warnings generated.
+clang++-18 [-O3 -march=native -std=c++17]: FMA=0 div=24
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+6 warnings generated.
+clang++-18 [-O3 -march=native -std=c++17 -ffp-contract=fast]: FMA=0 div=24
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+warning: invalid feature combination:  +avx10.1-256; will be promoted to avx10.1-512 [-Winvalid-feature-combination]
+6 warnings generated.
+clang++-18 [-O3 -march=native -std=c++17 -ffast-math]: FMA=16 div=12

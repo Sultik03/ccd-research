@@ -1,0 +1,7 @@
+name,family,features,data,states,seconds
+linear-7,linear,7,cost,4847,0.026713683000707533
+linear-10,linear,10,cost,4847,0.0046563239993702155
+tree-7,tree,7,cost,4847,0.008479526000883197
+tree-10,tree,10,cost,4847,0.009832747997279512
+imitation,tree,10,imitation,4847,0.010332689998904243
+tree-aggregate,tree,10,aggregated,8524,0.01655818899962469

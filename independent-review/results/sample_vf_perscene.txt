@@ -1,0 +1,16 @@
+scene: positives_hit/positives per filter | negatives reported as hit per filter
+chain                        pos    0: auto=0 paper=0 lin64=0 zero=0 | neg 25000: auto=0 paper=0 lin64=0 zero=0
+cow-heads                    pos    0: auto=0 paper=0 lin64=0 zero=0 | neg 25000: auto=0 paper=0 lin64=0 zero=0
+erleben-cube-cliff-edges     pos   22: auto=22 paper=22 lin64=22 zero=22 | neg   228: auto=72 paper=86 lin64=72 zero=33
+erleben-cube-internal-edges  pos   21: auto=21 paper=21 lin64=21 zero=21 | neg   229: auto=7 paper=11 lin64=7 zero=0
+erleben-sliding-spike        pos    4: auto=4 paper=4 lin64=4 zero=4 | neg   246: auto=0 paper=0 lin64=0 zero=0
+erleben-sliding-wedge        pos    1: auto=1 paper=1 lin64=1 zero=1 | neg   249: auto=0 paper=0 lin64=0 zero=0
+erleben-spike-crack          pos    6: auto=6 paper=6 lin64=6 zero=6 | neg   244: auto=0 paper=0 lin64=0 zero=0
+erleben-spike-hole           pos    9: auto=9 paper=9 lin64=9 zero=9 | neg   576: auto=0 paper=0 lin64=0 zero=0
+erleben-spike-wedge          pos   14: auto=14 paper=14 lin64=14 zero=14 | neg   236: auto=0 paper=0 lin64=0 zero=0
+erleben-spikes               pos   22: auto=22 paper=22 lin64=22 zero=22 | neg   228: auto=6 paper=6 lin64=6 zero=6
+erleben-wedge-crack          pos   11: auto=11 paper=11 lin64=11 zero=11 | neg   239: auto=0 paper=0 lin64=0 zero=0
+erleben-wedges               pos   14: auto=14 paper=14 lin64=14 zero=14 | neg   236: auto=0 paper=0 lin64=0 zero=0
+golf-ball                    pos  168: auto=168 paper=168 lin64=168 zero=168 | neg 24832: auto=0 paper=0 lin64=0 zero=0
+mat-twist                    pos    1: auto=1 paper=1 lin64=1 zero=1 | neg 24999: auto=0 paper=0 lin64=0 zero=0
+unit-tests                   pos  124: auto=124 paper=124 lin64=124 zero=124 | neg   126: auto=0 paper=0 lin64=0 zero=0

@@ -1,0 +1,1 @@
+Passed: supplied ZIP and raw numerical hashes, contact fixture count, census, geometry, TOI changes, and replay coverage.

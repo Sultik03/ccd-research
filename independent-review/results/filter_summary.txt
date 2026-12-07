@@ -1,0 +1,104 @@
+### fixture_fixedtol.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     242    11   231     0      0     0   1.192e-07   3.815e-06   3.815e-06
+paper    242   242     0     0    202     0         0.5         0.5         0.5
+paperS   242   242     0     0    202     0         0.5         0.5         0.5
+lin50    242   242     0     0    105    96   7.629e-06         0.5         0.5
+lin64    242   242     0     0    105    96   7.629e-06         0.5         0.5
+zero     242     0   242     0      0     0         nan         nan         nan
+### fixture_scaledtol.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     242    11   231     0      0     0   0.0004883   0.0004883   0.0004883
+paper    242   242     0     0    194     0         0.5         0.5         0.5
+paperS   242   242     0     0    194     0         0.5         0.5         0.5
+lin50    242   242     0     0      2     0   0.0004883   0.0004883         0.5
+lin64    242   242     0     0      2     0   0.0004883   0.0004883         0.5
+zero     242     0   242     0      0     0         nan         nan         nan
+### rand_T10_L0.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   2.384e-07   4.053e-06   0.0001698
+paper    400   400     0     0      0     0   1.049e-05   0.0001097     0.00456
+paperS   400   400     0     0      0     0   1.049e-05   0.0001097    0.004573
+lin50    400   400     0     0      0     0   2.384e-07   4.053e-06   0.0001698
+lin64    400   400     0     0      0     0   2.384e-07   4.053e-06   0.0001698
+zero     400   400     0     0      0     0   2.384e-07   4.053e-06   0.0001698
+### rand_T15_L0.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   2.384e-07   3.338e-06    0.000164
+paper    400   400     0     0     38     0      0.1953         0.5         0.5
+paperS   400   400     0     0     38     0      0.1953         0.5         0.5
+lin50    400   400     0     0      0     0   2.384e-07   3.338e-06    0.000164
+lin64    400   400     0     0      0     0   2.384e-07   3.338e-06    0.000164
+zero     400   400     0     0      0     0   2.384e-07   3.338e-06    0.000164
+### rand_T20_L0.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   2.384e-07   5.722e-06   0.0006609
+paper    400   400     0     0    400     0         0.5         0.5         0.5
+paperS   400   400     0     0    400     0         0.5         0.5         0.5
+lin50    400   400     0     0      0     0   2.384e-07   5.722e-06   0.0006609
+lin64    400   400     0     0      0     0   2.384e-07   5.722e-06   0.0006609
+zero     400   400     0     0      0     0   2.384e-07   5.722e-06   0.0006609
+### rand_T25_L0.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   2.384e-07   3.099e-06   2.432e-05
+paper    400   400     0     0    400     0         0.5         0.5         0.5
+paperS   400   400     0     0    400     0         0.5         0.5         0.5
+lin50    400   400     0     0      0     0   4.768e-07   5.722e-06   5.913e-05
+lin64    400   400     0     0      0     0   7.153e-07   7.033e-06   6.866e-05
+zero     400   400     0     0      0     0   2.384e-07   3.099e-06   2.432e-05
+### rand_T30_L0.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   4.768e-07   4.768e-06   0.0001488
+paper    400   400     0     0    400     0         0.5         0.5         0.5
+paperS   400   400     0     0    400     0         0.5         0.5         0.5
+lin50    400   400     0     0      0     0   7.868e-06   9.251e-05     0.00233
+lin64    400   400     0     0      0     0   1.001e-05   0.0001183    0.002941
+zero     400   400     0     0      0     0   4.768e-07   4.768e-06   0.0001488
+### rand_T5_L0.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   2.384e-07   2.861e-06    2.05e-05
+paper    400   400     0     0      0     0   2.384e-07   2.861e-06    2.05e-05
+paperS   400   400     0     0      0     0   2.384e-07   2.861e-06    2.05e-05
+lin50    400   400     0     0      0     0   2.384e-07   2.861e-06    2.05e-05
+lin64    400   400     0     0      0     0   2.384e-07   2.861e-06    2.05e-05
+zero     400   400     0     0      0     0   2.384e-07   2.861e-06    2.05e-05
+### rand_Tnone_L-20.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   2.384e-07   3.815e-06   9.155e-05
+paper    400   400     0     0      0     0   3.576e-07   3.934e-06   9.727e-05
+paperS   400   400     0     0      0     0   3.576e-07   3.934e-06   9.727e-05
+lin50    400   400     0     0      0     0   2.384e-07   3.815e-06   9.155e-05
+lin64    400   400     0     0      0     0   2.384e-07   3.815e-06   9.155e-05
+zero     400   400     0     0      0     0   2.384e-07   3.815e-06   9.155e-05
+### rand_Tnone_L-40.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   2.384e-07   4.292e-06   2.432e-05
+paper    400   400     0     0      0     0    0.009452     0.08247      0.4524
+paperS   400   400     0     0      0     0    0.009452     0.08247      0.4524
+lin50    400   400     0     0      0     0   2.384e-07   4.292e-06   2.432e-05
+lin64    400   400     0     0      0     0   2.384e-07   4.292e-06   2.432e-05
+zero     400   400     0     0      0     0   2.384e-07   4.292e-06   2.432e-05
+### rand_Tnone_L0.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   3.576e-07   4.172e-06   8.059e-05
+paper    400   400     0     0      0     0   3.576e-07   4.172e-06   8.059e-05
+paperS   400   400     0     0      0     0   3.576e-07   4.172e-06   8.059e-05
+lin50    400   400     0     0      0     0   3.576e-07   4.172e-06   8.059e-05
+lin64    400   400     0     0      0     0   3.576e-07   4.172e-06   8.059e-05
+zero     400   400     0     0      0     0   3.576e-07   4.172e-06   8.059e-05
+### rand_Tnone_L20.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto     400   400     0     0      0     0   3.576e-07   4.292e-06   1.907e-05
+paper    400   400     0     0      1     0     0.02286      0.1414         0.5
+paperS   400   400     0     0      6     0     0.06944      0.2784         0.5
+lin50    400   400     0     0      0     0   3.576e-07   4.292e-06   1.907e-05
+lin64    400   400     0     0      0     0   3.576e-07   4.292e-06   1.907e-05
+zero     400   400     0     0      0     0   3.576e-07   4.292e-06   1.907e-05
+### sample_vf.csv
+filter     n  hits  miss  late  toi=0  ovfl    lead_med    lead_p95    lead_max
+auto    103085   502     0     0      0     0      0.4473      0.8818      0.9872
+paper   103085   520     0     0      0     0       0.459      0.9009      0.9872
+paperS  103085   520     0     0      0     0       0.459      0.9009      0.9872
+lin50   103085   502     0     0      0     0      0.4473      0.8818      0.9872
+lin64   103085   502     0     0      0     0      0.4473      0.8818      0.9872
+zero    103085   456     0     0      0     0      0.4473      0.8818      0.9872

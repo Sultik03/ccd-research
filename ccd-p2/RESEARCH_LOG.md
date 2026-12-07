@@ -1,0 +1,7 @@
+# Checkpoint log · 6 December 2026
+
+1. Compared Claude’s ZIP and raw outputs with the immutable Phase 1 archive. Re-aggregated supplied sweeps instead of rerunning them. The older sample's tstar=1 convention invalidates its lead metrics. Retained its Boolean evidence.
+2. Rebuilt and ran the minimum-separation mismatch, precision-limit sanitizer check and exact forward-error recurrence. Re-scanned only coordinates and tolerances of the six large archives. The complete geometry scan admitted every benchmark query.
+3. Froze the numerics for the comparisons. Relative timing did not enter the filter choice. Checked output quality on the inherited references, known exact fixtures, matched translations and exact separated negatives. Selected configurations exclude EE, positive minimum separation and unsupported inputs. Admitting a translated large-coordinate fixture does not ensure fine TOI resolution.
+4. Implemented six classical/control paths in a copy of the pinned sources. Pilot row selection was frozen before benchmarking. B2's excessive cap rate made a further full B2 run unnecessary. Advanced B0, B3 and B5 to the remaining primary/older rows, with B6 as a matched control. Native comparisons and times are in the raw CSVs.
+5. No model or threshold was fit. The prospective hard-decile gate, best achievable live decision cost, features, ML generalization and simulation-wide utility remain open. See the checkpoint reports for actual counts and timings.
