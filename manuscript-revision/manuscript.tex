@@ -1,4 +1,4 @@
-\documentclass[conference]{IEEEtran}
+\documentclass[conference,a4paper]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,graphicx}
 \usepackage{cite}
@@ -6,18 +6,17 @@
 \AddToHook{env/thebibliography/begin}{\raggedright}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Runtime Costs of Learned Axis Selection in Conservative Vertex-Face Collision Detection}}
-\title{Runtime Costs of Learned Axis Selection in Conservative Vertex--Face Collision Detection}
-% The review build omits author identity. Enable the named line for an author copy.
-\ifdefined\NamedAuthor
+% The DG template places these two lines above the title on page one.
+\newcommand{\DGheading}{\parbox{\textwidth}{\raggedright\normalfont\scriptsize
+  2027 IEEE 4th International Student Conference on Digital Generation\\
+  24--26 February, 2027, Astana, Kazakhstan}}
+\title{\DGheading\\[.55em]Runtime Costs of Learned Axis Selection in Conservative Vertex--Face Collision Detection}
 \author{\IEEEauthorblockN{Sultan Aubakirov}}
-\else
-\author{\IEEEauthorblockN{Anonymous review manuscript}}
-\fi
 \begin{document}
 \maketitle
 \raggedbottom
 \begin{abstract}
-A conservative continuous collision detection solver can visit fewer boxes after changing only its subdivision rule. We ask how much computation those choices can afford. A depth-six tree imitates analytical one-step lookahead in a guarded binary64 vertex--face solver. Across 6,144 queries from three previously examined evaluation scenes, the tree reduced box tests by 19.55\%, recovering 93.55\% of the teacher's work savings. Its median runtime relative to default was 1.067 on a Xeon and 1.087 on an EPYC. Replaying the learner's own decisions on the EPYC exposed a budget of 54 ns per split, while making those decisions live added 81 ns per split over replay. A golf-ball workload showed a reproducible speedup. The learner missed none of 3,469 labeled contacts, but on 167 exact-reference contacts it returned a time earlier than default by over $10^{-6}$ of a step. The same branching rule can thus reduce traversal work, increase wall time and alter the time returned to the simulator.
+A conservative continuous collision detection solver can visit fewer boxes after changing only its subdivision rule. We ask how much computation those choices can afford. A depth-six tree imitates analytical one-step lookahead in a guarded binary64 vertex--face solver. Across 6,144 queries from three previously examined evaluation scenes, the tree reduced box tests by 19.55 percent, recovering 93.55 percent of the teacher's work savings. Its median runtime relative to default was 1.067 on a Xeon and 1.087 on an EPYC. Replaying the learner's own decisions on the EPYC exposed a budget of 54 ns per split, while making those decisions live added 81 ns per split over replay. A golf-ball workload showed a reproducible speedup. The learner missed none of 3,469 labeled contacts, but on 167 exact-reference contacts it returned a time earlier than default by over one millionth of a time step. The same branching rule can thus reduce traversal work, increase wall time and alter the time returned to the simulator.
 \end{abstract}
 \begin{IEEEkeywords}
 continuous collision detection, subdivision, imitation learning, time of impact
@@ -27,12 +26,12 @@ A simulator uses continuous collision detection (CCD) to decide whether moving p
 
 How much can that decision cost? In mixed-integer programming, predicting the outcome of an expensive lookahead can reduce search time~\cite{khalil,alvarez}. The economics are different when the basic unit of work is a box with eight corner values. Even a shallow tree must obtain its inputs before it can select an axis. Furthermore, a simulator consumes the returned time of impact (TOI). Two policies that detect the same contact can give the simulator different safe-step candidates. Counting boxes or comparing hit flags alone misses part of the effect.
 
-We study serial vertex--face queries on a fixed binary64 implementation. The learner imitates an analytical one-step rule at subdivisions where at least two axes are eligible. It recovers 93.55\% of the teacher's measured reduction in box tests, yet the pooled live solver is slower than default on both CPUs. Four observations explain what that result means in practice.
+We study serial vertex--face queries on a fixed binary64 implementation. The learner imitates an analytical one-step rule at subdivisions where at least two axes are eligible. It recovers 93.55\% of the teacher's measured reduction in box tests, yet the pooled live solver is slower than default on both CPUs (Table~\ref{tab:work} and Fig.~\ref{fig:scene}). Four observations explain what that result means in practice.
 \begin{itemize}
 \item \emph{Matched replay.} We record a learner's axis decisions and replay them through the same solver. Verifying the trajectory and public outputs lets us price the live decision against the traversal it actually produced.
-\item \emph{Decision cost.} On the EPYC, the full workload allowed a median 53.85~ns per learner split above replay. Live decisions added 81.01~ns. These paired measurements include the effects of feature evaluation, dispatch and memory access.
+\item \emph{Decision cost.} On the EPYC, the full workload allowed a median 53.85~ns per learner split above replay. Live decisions added 81.01~ns. These paired measurements include the effects of feature evaluation, dispatch and memory access (Fig.~\ref{fig:cost}).
 \item \emph{Workload dependence.} The learner was faster on golf-ball in every measured round on both CPUs. That scene contributed about 0.19\% of the pooled full baseline time, which explains how a repeatable local gain can coexist with a pooled loss.
-\item \emph{Returned contact times.} The learner missed none of the 3,469 labeled contacts. Among contacts with exact reference enclosures, 167 estimates moved earlier than default by more than $10^{-6}$ of a step. We report the size and direction of these changes.
+\item \emph{Returned contact times.} The learner missed none of the 3,469 labeled contacts. Among contacts with exact reference enclosures, 167 estimates moved earlier than default by more than $10^{-6}$ of a step. Table~\ref{tab:quality} compares the returned times across policies.
 \end{itemize}
 
 \section{Related work}
@@ -134,13 +133,12 @@ All four observed policies missed zero of 3,469 labeled positives and returned z
 Of 2,675 contact-label negatives, the learner returned 596 candidates and default returned 643. Finite spatial tolerance permits such candidates. The pooled 95th percentile of lead improved slightly, meeting the quality gate, while the hard-set percentile worsened (Table~\ref{tab:quality}). There were 784 changed TOIs on shared hits. On 167 exact contacts the learned estimate was earlier by more than $10^{-6}$ of a step. On 379 it was later by more than the same threshold and remained conservative against the enclosure. This comparison uses a time fraction, whereas the solver tolerance is a spatial distance. The largest additional lead was 0.020508 and the largest absolute learned lead was 0.968470. Changing the split axis can change the first accepted conservative box even with identical tolerances and termination code.
 
 \section{Interpretation and limitations}
-A replay is a measurement of the same path under a different decision mechanism. The tape reader still fetches a stored choice, and replacing it can affect caching and dispatch in the surrounding solver. The measured increment is the cost of that replacement on the specified CPU and workload. It is inappropriate to quote it as isolated tree inference latency. Equally, agreement at visited states weights long trajectories heavily; a high agreement rate need not protect the few expensive choices or preserve the first accepted time box.
+The tape reader fetches an axis at each split. Replacing that read with a live decision can affect dispatch and caching throughout the solver. The increment therefore measures the cost of that replacement on this CPU and workload. Agreement at visited states also gives more weight to long paths. High agreement can conceal costly choices and changes to the first accepted time box.
 
-Three previously examined test scenes and two CPU environments constrain the inference. Technical timing repeats and millions of states do not enlarge the number of scenes. The numerical results concern guarded vertex--face queries with zero minimum separation. The earlier rational implementation ignores minimum separation and cannot serve as a general separation oracle. On validation, exact initial-contact checks recover 23 cloth-funnel contacts lost by the root decoder. With 524 exact validation contacts, all finalists returned zero for those 23. We have no simulation-wide timing.
+The timings cover three previously examined scenes and two CPUs. Additional timed rounds quantify variation within those scenes. The numerical results apply to guarded vertex--face queries at zero minimum separation. The earlier rational implementation ignores minimum separation. On validation, exact initial-contact checks recovered 23 cloth-funnel contacts lost by the root decoder. Among 524 exact validation contacts, all finalists returned time zero for those 23. Simulation-wide runtime remains unmeasured.
 
 \section{Conclusion}
-The learned policy removes substantial traversal work. Its live decisions cost more time than the work they save across the pooled workloads. Golf-ball gives a reproducible reversal. Matched learner replay makes both outcomes interpretable without presuming a universal cost per box. A deployment claim would need evidence on the target query mixture, the elapsed time of the live policy and the quality of its returned contacts.
-
+Across the pooled workloads, live axis selection cost more than the traversal it saved. On golf-ball, the same rule saved time in every measured round. Matched replay quantified the difference on the learner's own path. Deployment requires measuring live runtime and returned contact times on the intended query mixture.
 
 \section*{Acknowledgment}
 Anthropic Claude Code assisted with the learned-policy implementation, training and benchmark analysis reported in Sections III--V. Claude supplied literature candidates and draft passages for Sections I--II. OpenAI ChatGPT suggested the RLT comparison in Section II. OpenAI Codex assisted with implementation and independent checks of the frozen results, replay analysis, and preparation of tables and figures in Sections III--VI. It also verified references, revised the manuscript text and typeset the paper.

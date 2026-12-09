@@ -1,6 +1,6 @@
 # Runtime Costs of Learned Axis Selection in Conservative Vertex–Face Collision Detection
 
-**Anonymous IEEE conference review manuscript, 8 December 2026.** The PDF is five US Letter pages, including two figures, two tables, the AI-use acknowledgment and 16 references. The author supplied for the self-citation check is Sultan Aubakirov.
+**IEEE DG 2027 full paper for author review, 9 December 2026.** The manuscript names Sultan Aubakirov and uses the conference’s A4 two-column format. Its five pages include two figures, two tables, the AI-use acknowledgment and 16 references.
 
 ## What changed
 
@@ -25,7 +25,7 @@ The source of record is commit **84391a7f43b3aef26147b4438c356c216afabeb0** on *
 
 ## Rebuild and inspect
 
-The editable master is **manuscript.tex**; **references.bib** is the verified database. The included **manuscript.bbl** is the formatted bibliography. The author copy can be typeset by defining the LaTeX macro NamedAuthor before input, or by enabling the named branch in the author block. Add affiliation and contact details only after author confirmation.
+Edit **manuscript.tex** for the text and author block, and **references.bib** for the bibliography. **manuscript.bbl** contains the rendered bibliography. The readiness report lists the author information and attestations still needed for submission.
 
 On Linux with pdfLaTeX, BibTeX, kpsewhich, coreutils, curl and Poppler, run from this directory:
 
@@ -40,7 +40,7 @@ The script writes the PDF, formatted bibliography, three pass logs and BibTeX lo
 
 ## Files for the author
 
-- **citation-verification.md** and **index-records.json** give authoritative bibliography evidence, article-level identifiers and SIST limits.
+- **citation-verification.md** and **index-records.json** give authoritative bibliography evidence, article-level identifiers and IEEE DG 2027 reference requirements.
 - **ai-use-disclosure.md** contains the acknowledgment and the pending human sign-off.
 - **readiness.md** contains the editorial checks and the remaining submission blockers.
 - **assets/** contains the two frozen figure PDFs and the two table fragments used by the manuscript.

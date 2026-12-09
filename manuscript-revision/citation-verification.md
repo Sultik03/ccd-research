@@ -1,6 +1,6 @@
 # Citation verification and venue check
 
-Checked 8 December 2026. Numbers follow the compiled review manuscript. The bibliography contains 13 conference or journal papers, one versioned preprint, one dataset and one pinned query repository. Each has an identifiable role in the text. All 16 are cited.
+Bibliographic records checked 8 December 2026. Venue requirements and supplementary article identifiers checked 9 December 2026. Numbers follow the compiled review manuscript. The bibliography contains 13 conference or journal papers, one versioned preprint, one dataset and one pinned query repository. Each has an identifiable role in the text. All 16 are cited.
 
 ## Bibliographic records
 
@@ -37,7 +37,14 @@ A DOI identifies a work. A source coverage interval identifies a journal or proc
 | Achterberg [10] | 2-s2.0-4544306036 | — | [Scopus deposit](https://pub.orcid.org/v3.0/0000-0002-1967-0077/work/40443647) |
 | Ghaddar [13] | 2-s2.0-85175326275 | WOS:000992613300001 | [Scopus deposit](https://pub.orcid.org/v3.0/0000-0001-5276-2320/work/174104946) · [WoS deposit](https://pub.orcid.org/v3.0/0000-0001-5276-2320/work/174106715) |
 
-The retained public records support **5/16 (31.25%) at the Scopus article level**, including **2/16 (12.5%)** with a WoS accession as well. Count the union once. A dash means that we did not verify a WoS accession. The companion JSON keeps the identifiers, titles, record codes and attributed source, so an editor can repeat the lookups.
+The ORCID deposits establish **five distinct Scopus article identifiers (31.25%)** and **two WoS accessions (12.5%)**. Both WoS articles are among the five. The following additional article records come from the Hungarian Scientific Bibliography (MTMT). Its DOI, title, authors, year and journal match each cited paper. These are institutional records, a different source of evidence from an index provider’s own ORCID deposit.
+
+| Paper | Scopus article EID | WoS accession | Public institutional record |
+|---|---|---|---|
+| Ratz and Csendes [8] | 2-s2.0-0000607541 | A1995RX12300005 | The record provides a Scopus article link and marks the WoS match IDENTICAL. [MTMT 1287211](https://m2.mtmt.hu/api/publication/1287211?template=results) |
+| Csendes and Ratz [9] | Uncounted | A1997XC99200004 | MTMT marks the WoS match IDENTICAL but records the Scopus field with a validation state of NO. Only the WoS identifier is counted. [MTMT 1289467](https://m2.mtmt.hu/api/publication/1289467?template=results) |
+
+Across the two evidence sources, six of 16 have a counted Scopus identifier, four of 16 a WoS accession, three of 16 both, and seven of 16 at least one. These are documented lower bounds. A dash or uncounted identifier is not evidence of absence. The JSON companion preserves the source and identifiers used for each count.
 
 Separately, we opened the SCImago source records and matched the publication year against reported coverage. This gives **11/16 (68.75%)** with year-matched *source-level* evidence. SCImago uses Scopus data and is secondary. The 11 comprise these groups.
 
@@ -52,8 +59,8 @@ Separately, we opened the SCImago source records and matched the publication yea
 | [10] | [Operations Research Letters](https://www.scimagojr.com/journalsearch.php?q=22202&tip=sid) | 2005 |
 | [11] | [Advances in Neural Information Processing Systems](https://www.scimagojr.com/journalsearch.php?q=23669&tip=sid) | 2020 |
 
-## SIST and authorship
+## IEEE DG 2027 reference requirements
 
-Astana IT University lists the sixth IEEE SIST for **13–15 May 2026**, and the IEEE Kazakhstan Section identifies the sixth edition and its sponsors. That meeting has passed. On 8 December 2026 the supplied conference homepage timed out, and we could not substantiate a later open call, its paper category, review anonymity, reference rules or submission deadline. The university announcement establishes the event dates. It does not establish the next edition’s policies. [Organizer](https://sist.astanait.edu.kz/) · [University news](https://astanait.edu.kz/en) · [IEEE Kazakhstan Section](https://ieee.org.kz/?p=198)
+The official call requires at least **10 references**, at most **20% self-citation**, and a “Minimum 30% of references from Scopus and Web of Science.” The manuscript cites **16** English-language records. Comparing Sultan Aubakirov with the author lists gives **0/16 self-citations** for the supplied byline. All shares here use the full bibliography, including the preprint, dataset and query repository. [Official call for papers](https://sc.astanait.edu.kz/home/call-for-papers/)
 
-The supplied conference briefing specifies at least 30% indexed references and at most 20% self-citation. With all 16 entries in the denominator the five Scopus article records exceed 30%. If a future call separately requires 30% in **each** index, the two verified WoS records do not establish that condition. Counting author overlap once per work gives **0/16 self-citations** for the supplied author, **Sultan Aubakirov**. Recheck if the author list or references change. Confirm the active call’s counting rule and any requirement for direct database exports before claiming formal eligibility.
+Five distinct references suffice for 30% of 16. Counting unique works with an identifier in either database gives **7/16 (43.75%)**. Even the five Scopus-issued ORCID deposits alone reach **31.25%**. The call does not define how it interprets “and.” Under a separate minimum for each database, Scopus has **6/16 (37.5%)** and WoS has **4/16 (25%)** documented. Under a requirement that the same works be in both, **3/16 (18.75%)** have dual evidence. Only the combined interpretation is established by these records. University database exports or a clarification from the organizers could settle a stricter interpretation. The 11 source-year matches above are excluded from every article-level count.

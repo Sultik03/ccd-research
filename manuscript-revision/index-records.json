@@ -138,5 +138,43 @@
       ]
     ],
     "public_record": "https://pub.orcid.org/v3.0/0000-0001-5276-2320/work/174106715"
+  },
+  {
+    "doi": "10.1007/BF01097060",
+    "source": "Hungarian Scientific Bibliography (MTMT)",
+    "title": "On the selection of Subdivision Directions in Interval Branch-and-Bound Methods for Global Optimization",
+    "ids": [
+      [
+        "doi",
+        "10.1007/BF01097060"
+      ],
+      [
+        "wosuid",
+        "A1995RX12300005"
+      ],
+      [
+        "eid",
+        "2-s2.0-0000607541"
+      ]
+    ],
+    "public_record": "https://m2.mtmt.hu/api/publication/1287211?template=results",
+    "note": "WoS validation IDENTICAL."
+  },
+  {
+    "doi": "10.1137/S0036142995281528",
+    "source": "Hungarian Scientific Bibliography (MTMT)",
+    "title": "Subdivision direction selection in interval methods for global optimization",
+    "ids": [
+      [
+        "doi",
+        "10.1137/S0036142995281528"
+      ],
+      [
+        "wosuid",
+        "A1997XC99200004"
+      ]
+    ],
+    "public_record": "https://m2.mtmt.hu/api/publication/1289467?template=results",
+    "note": "WoS validation IDENTICAL. Scopus identifier excluded because the record gives validation state NO."
   }
 ]
