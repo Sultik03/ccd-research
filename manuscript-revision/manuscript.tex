@@ -1,0 +1,150 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{cite}
+\usepackage{microtype}
+\AddToHook{env/thebibliography/begin}{\raggedright}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Runtime Costs of Learned Axis Selection in Conservative Vertex-Face Collision Detection}}
+\title{Runtime Costs of Learned Axis Selection in Conservative Vertex--Face Collision Detection}
+% The review build omits author identity. Enable the named line for an author copy.
+\ifdefined\NamedAuthor
+\author{\IEEEauthorblockN{Sultan Aubakirov}}
+\else
+\author{\IEEEauthorblockN{Anonymous review manuscript}}
+\fi
+\begin{document}
+\maketitle
+\raggedbottom
+\begin{abstract}
+A conservative continuous collision detection solver can visit fewer boxes after changing only its subdivision rule. We ask how much computation those choices can afford. A depth-six tree imitates analytical one-step lookahead in a guarded binary64 vertex--face solver. Across 6,144 queries from three previously examined evaluation scenes, the tree reduced box tests by 19.55\%, recovering 93.55\% of the teacher's work savings. Its median runtime relative to default was 1.067 on a Xeon and 1.087 on an EPYC. Replaying the learner's own decisions on the EPYC exposed a budget of 54 ns per split, while making those decisions live added 81 ns per split over replay. A golf-ball workload showed a reproducible speedup. The learner missed none of 3,469 labeled contacts, but on 167 exact-reference contacts it returned a time earlier than default by over $10^{-6}$ of a step. The same branching rule can thus reduce traversal work, increase wall time and alter the time returned to the simulator.
+\end{abstract}
+\begin{IEEEkeywords}
+continuous collision detection, subdivision, imitation learning, time of impact
+\end{IEEEkeywords}
+\section{Introduction}
+A simulator uses continuous collision detection (CCD) to decide whether moving primitives may touch during a time step and, when they do, how far it can advance. For a vertex moving relative to a triangle, Tight Inclusion bounds a contact residual over boxes in time and two barycentric coordinates~\cite{wang}. A box whose residual excludes contact can be discarded. If the solver can neither discard nor accept the box, it must choose a coordinate to bisect. A good choice can eliminate a child and all its descendants. The decision itself is paid for at every node that needs one.
+
+How much can that decision cost? In mixed-integer programming, predicting the outcome of an expensive lookahead can reduce search time~\cite{khalil,alvarez}. The economics are different when the basic unit of work is a box with eight corner values. Even a shallow tree must obtain its inputs before it can select an axis. Furthermore, a simulator consumes the returned time of impact (TOI). Two policies that detect the same contact can give the simulator different safe-step candidates. Counting boxes or comparing hit flags alone misses part of the effect.
+
+We study serial vertex--face queries on a fixed binary64 implementation. The learner imitates an analytical one-step rule at subdivisions where at least two axes are eligible. It recovers 93.55\% of the teacher's measured reduction in box tests, yet the pooled live solver is slower than default on both CPUs. Four observations explain what that result means in practice.
+\begin{itemize}
+\item \emph{Matched replay.} We record a learner's axis decisions and replay them through the same solver. Verifying the trajectory and public outputs lets us price the live decision against the traversal it actually produced.
+\item \emph{Decision cost.} On the EPYC, the full workload allowed a median 53.85~ns per learner split above replay. Live decisions added 81.01~ns. These paired measurements include the effects of feature evaluation, dispatch and memory access.
+\item \emph{Workload dependence.} The learner was faster on golf-ball in every measured round on both CPUs. That scene contributed about 0.19\% of the pooled full baseline time, which explains how a repeatable local gain can coexist with a pooled loss.
+\item \emph{Returned contact times.} The learner missed none of the 3,469 labeled contacts. Among contacts with exact reference enclosures, 167 estimates moved earlier than default by more than $10^{-6}$ of a step. We report the size and direction of these changes.
+\end{itemize}
+
+\section{Related work}
+\subsection{Contact predicates and subdivision}
+Redon et al. used interval methods to compute contact between moving rigid bodies~\cite{redon}. Brochu et al. developed geometrically exact collision predicates for deforming surfaces~\cite{brochu}. Wang et al. combined a large benchmark with an inclusion-based algorithm that handles floating-point error explicitly~\cite{wang}. Belgrod et al. subsequently developed a scalable pipeline and data with reference TOIs~\cite{belg,nyu}. Our measurements concern the serial narrow phase of a guarded vertex--face solver. Application time also includes broad-phase candidate generation, integration and contact handling.
+
+The choice of a subdivision coordinate predates learned branching. Ratz and Csendes compared width- and sensitivity-based rules in interval global optimization~\cite{ratz,csendes}. The default used here measures width relative to a coordinate tolerance. Our deterministic smear baseline uses changes of the residual along box edges to estimate the effect of a split. Comparing both rules with a learner distinguishes the value of geometry from the cost of obtaining and using it.
+
+\subsection{What can an imitated decision buy?}
+Strong branching evaluates candidate branches before committing, trading work per node for a smaller search tree~\cite{achter}. Khalil et al. learned to rank branching variables and Alvarez et al. learned a strong-branching approximation~\cite{khalil,alvarez}. Gupta et al. studied hybrid predictors to reduce the cost of decisions on CPUs~\cite{gupta}. Lu and Kumar used a graph network to imitate a strong-branching heuristic in neural-network verification~\cite{lu}. These are precedents for both the learning objective and the need to evaluate elapsed solver time.
+
+Spatial branching is a particularly close comparison. Ghaddar et al. selected among branching rules for polynomial optimization~\cite{ghaddar}. Gonz\'{a}lez-Rodr\'{i}guez et al. studied variable and rule selection under reformulation--linearization technique (RLT) relaxations~\cite{gon}. In their experiments, optimizing an immediate bound improvement could be a poor guide to whole-tree performance. Our teacher likewise scores only the next split, here by the number of surviving child boxes. Our experiment addresses a different question: even when a learner reproduces most of the teacher's work reduction, is the resulting traversal cheap enough to pay for live decisions? RLT branching is evaluated by its progress toward an optimization bound. Our solver reports the lower time endpoint of an accepted box. The split policy can therefore change the numerical value delivered to the caller at the same requested tolerance. We measure this difference directly against reference contact times.
+
+\section{Solver and policy}
+Let $p(t)$ be the vertex and $a(t),b(t),c(t)$ the triangle vertices. Each is affine in normalized time $t$ between the input endpoints. With barycentric coordinates $u,v$, the contact residual is
+\begin{equation}
+ F(t,u,v)=p(t)-[a(t)+u(b(t)-a(t))+v(c(t)-a(t))].
+\end{equation}
+Contact requires $F=0$, $0\le t\le1$, $u,v\ge0$ and $u+v\le1$. Each residual component is affine in any one variable with the other two fixed. Its minimum and maximum over a rectangular box are therefore attained at corners in exact arithmetic. Overlap of all three component intervals with the error band is necessary for a possible contact. Different components can attain zero at different points, so passing the test alone does not establish contact. The solver compares the computed corner hull with an error band and checks simplex admissibility. Pending boxes are processed by increasing lower time, with depth-first traversal inside each time bucket. A reported candidate time is the lower endpoint of an accepted box.
+
+\subsection{Conditional numerical scope}
+The study fixes minimum separation at zero, spatial tolerance $\delta=10^{-6}$, horizon one and the iteration parameter at $10^6$. For coordinate $k$, let $M_k$ be the maximum absolute input endpoint coordinate. We pass the per-query band
+\begin{equation}
+ \epsilon_k=60\,2^{-53}\max(1,M_k)^3 ,
+\end{equation}
+stepping upward after each multiplication. The pinned implementation's automatic path uses a different expression. The inherited conditional residual bound assumes round-to-nearest binary64, gradual underflow, strict evaluation and disabled contraction. The guard requires every nonzero input coordinate to have magnitude between $2^{-128}$ and $2^{128}$. The actual parameter tolerances $\tau_i$ must be at least $2^{-52}$. A constant direction may have infinite tolerance. The wrapper rejects inputs outside the guard.
+
+Changing the policy changes only the axis selected for bisection. Eligible splits require $w_i>\tau_i$, where $w_i$ is the parameter width. Bisection from unit width allows at most 52 refinements per axis along a path under the guard. The existing inclusion, simplex, tolerance and termination code remains authoritative. The iteration cap or a failed bisection can return a conservative candidate with a relaxed achieved tolerance. Neither fallback occurred in the measured test runs. Spatial tolerance gives no uniform temporal-error bound for slowly moving or degenerate configurations.
+
+\subsection{Default, teacher and learner}
+The default ranks relative widths,
+\begin{equation}
+ A=\{i:w_i>\tau_i\},\qquad d=\arg\max_{i\in A}w_i/\tau_i .
+\end{equation}
+Maximum smear ranks each eligible axis by the largest absolute residual-coordinate difference along one of its box edges. Analytical lookahead considers both child boxes. Let $I_{ij}$ indicate that half $j$ along axis $i$ is admissible and its predicted hull survives. The teacher chooses
+\begin{equation}
+ a_T=\arg\min_{i\in A}\sum_{j=0}^1 I_{ij}.
+\end{equation}
+The teacher tries the default axis first and retains the first minimum. Each half uses four inherited corners and four shared midpoints. Real multi-affinity justifies the interpolation. Rounded parent averages can differ from direct child evaluations, so the score guides branching only. The fast teacher matched the analytical implementation's entire axis sequence and public outputs on 19,233 queries covering 4,330,726 splits.
+
+The learner combines the three $w_i/\tau_i$ ratios normalized by their maximum with three geometric scores. For residual component $k$, write $[l_k,h_k]$ for the corner hull, $r_k=h_k-l_k$, and $E_{ik}$ for the largest absolute corner-edge difference along axis $i$. Then
+\begin{align}
+ s_k&=\min(h_k+\epsilon_k,\epsilon_k-l_k),\\
+ g_i&=\max_{k:r_k>0}(E_{ik}/2-s_k)/r_k .
+\end{align}
+The implementation returns $-1$ for an empty or sentinel-range maximum. The selected extractor uses reciprocal products to evaluate the normalized ratios. At multi-eligible nodes the tree chooses the eligible axis with the highest leaf score and retains the default on a tied maximum when applicable. Single-eligible nodes require no classification.
+
+The six scores describe relative width and potential progress toward excluding zero. A large edge difference is more informative when the hull is already close to losing overlap with the band. The tree is evaluated in native C++ with the same guarded solver as the fixed policies.
+
+An initial set contained 437,603 sampled states from teacher trajectories. Two rounds of dataset aggregation then labeled states visited by previously fitted policies, following DAgger~\cite{ross}. The aggregate comprised 3,254,371 records, which can include repeated states. The learner fits categorical teacher choices with a depth-six decision tree and a 200-sample minimum leaf. Paired validation runtime determined the final model and feature execution variant. Thus the training labels are categorical axis choices, while selection among fitted candidates uses elapsed time.
+
+\section{Workloads and measurement}
+Five training scenes supplied 10,240 queries and two validation scenes supplied 2,849. The retrospective evaluation partition contains 2,048 queries from each of golf-ball, puffer-ball and rod-twist. Golf-ball comes from the pinned older query corpus~\cite{sample}. No scene, raw geometry hash or recorded translation- and triangle-permutation-invariant signature spans partitions. The hard set contains 205 queries per scene ranked by baseline box tests, with a fixed ID tie break. These queries are included in the full workload.
+
+The selected validation ratio was 0.841 on cloth-funnel and 1.116 on cow-heads. Cloth-funnel contributed 99.5\% of validation baseline wall time. Earlier phases examined all three evaluation scenes and identified the favorable response of golf-ball to analytical subdivision. Final headroom diagnostics used 192 queries per evaluation scene before selection. These are retrospective measurements on scene-disjoint evaluation data. There was no prospective test lock that could be independently dated. Timing repeats quantify variation on these scenes. They supply no estimate of uncertainty across future scenes.
+
+A native batch ran on one pinned core, after a 32-query warm-up, with three measured loops. Methods shared a shuffled query order within each scene and round. The method order was shuffled. Input and model loading, tape preparation and replay validation were outside the clock. For method $m$ in round $r$,
+\begin{equation}
+ R_{m,r}=\frac{\sum_s t_{m,s,r}/L_{m,s,r}}{\sum_s t_{D,s,r}/L_{D,s,r}}
+\end{equation}
+where $t$ is batch time and $L$ is the loop count. We take the median over paired rounds. A ratio below one means that the method was faster. Pooling sums times for equally sized scene batches and gives a more expensive scene more weight. After dropping round zero, the Xeon run retained 14 rounds and the EPYC replication eight. Interquartile ranges (IQRs) describe repeated timings of these same cases.
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\caption{Work and time per policy. F/H denote full/hard workloads. Times are median ratios to matched default. Dashes indicate unmeasured cases.}
+\label{tab:work}\input{assets/runtime-work.tex}\end{table}
+\begin{figure*}[t]\centering\includegraphics[width=.96\textwidth]{assets/scene-runtime.pdf}
+\caption{Live learner time divided by live default time for each scene and the pooled workload. The parity line is one, and smaller is faster. Markers and bars give the median and interquartile range across paired rounds on each host. The pooled ratio weights scenes by their baseline time.}\label{fig:scene}\end{figure*}
+
+\section{Results}
+\subsection{Imitation and work}
+The selected model matched 93,628 of 101,816 sampled validation teacher-state labels (91.96\%). The sampling cap was 400 states per selected query. Across all multi-eligible validation decisions on its own paths the tree agreed on 89.46\%. On test, evaluating the teacher at the learner's visited nodes gave 1,677,059 matches among 1,824,380 choices (91.92\%). Default would already match the teacher on 76.96\% of those nodes. The learner recovered 65.58\% of the teacher's deviations from default on its evaluation paths, versus 75.31\% on sampled validation teacher paths. Decisions within the same trajectory are correlated.
+
+The learner saved 861,919 full-workload box tests (Table~\ref{tab:work}). With $N_D,N_L,N_T$ denoting default, learner and teacher counts, work recovery is $(N_D-N_L)/(N_D-N_T)=0.9355$. The denominator refers to this particular teacher. It gives no bound on optimal subdivision. Recovery ranged from 71.66\% on puffer-ball to 97.76\% on rod-twist. On the hard subset the deterministic smear heuristic used fewer tests than the learned tree.
+
+\subsection{Runtime and the golf-ball workload}
+The live tree missed the gate of at least 10\% lower hard runtime and at most 2\% full slowdown on both hosts. Xeon full and hard ratios were 1.067 [1.032, 1.127] and 1.027 [0.979, 1.056]. The hard effect alone is poorly resolved there. EPYC ratios were 1.087 [1.083, 1.109] and 1.043 [1.027, 1.087]. A repeat of identical default calls on the EPYC produced ratios of 0.995 full and 1.009 hard. The Xeon analytical baseline used a historical executable and its fast teacher wrote a tape. The EPYC arms share an executable. The direct Xeon learner/pristine ratios were 1.035 and 0.965, with both IQRs crossing parity. EPYC learner/smear ratios were 1.080 and 1.145. Smear also changed output quality.
+
+Golf-ball was faster in every measured round on both hosts (Fig.~\ref{fig:scene}). Full/hard learner ratios were 0.713/0.565 on the Xeon and 0.683/0.556 on the EPYC. Only 168 of its 2,048 queries split under default. The teacher saved 2.61 tests per teacher split, versus 0.48 on puffer-ball and 0.52 on rod-twist. The full golf-ball saving was a median 0.431 ms per Xeon batch after normalizing loops. This scene consumed about 0.19\% of pooled full baseline time, whereas rod-twist consumed about 82\%. A large percentage gain on one scene can therefore have little influence on the pooled result.
+
+\begin{figure*}[t]\centering\includegraphics[width=.96\textwidth]{assets/replay-cost.pdf}
+\caption{Matched replay on the EPYC, seven retained rounds. Left: round-level timing ratios and medians (diamonds). Right: paired budget $b_L$ and live increment $c_L$ in nanoseconds per learner split, summarized by medians and interquartile ranges. A live learner saves time in a round when its increment falls below its budget.}\label{fig:cost}\end{figure*}
+
+\subsection{Break-even on the learner's own path}
+Let $T_{R_L}$ be elapsed time to replay the learner's axes, $T_D$ live default time, $T_L$ live learner time, and $S_L$ the learner split count. For a paired batch define
+\begin{equation}
+ b_L=(T_D-T_{R_L})/S_L,\quad c_L=(T_L-T_{R_L})/S_L .
+\end{equation}
+For $S_L>0$, subtracting these quantities gives $(T_L-T_D)/S_L=c_L-b_L$. A live improvement in that round occurs exactly when $c_L<b_L$. The increment measures the price of replacing replay with a live decision, including dispatch and memory effects. The teacher-path box-count proxy $(N_D-N_T)T_D/(S_TN_D)$ assumes that removed work costs approximately the baseline mean per box.
+
+For a matched EPYC control we recorded default, teacher and learner trajectories offline. Each replay had to reproduce source hit, TOI, achieved tolerance and tape length. All arms used the same timed solver object. Learner tape/live default was 0.807 full and 0.803 hard. Learner tape/default tape was 0.824 and 0.789, controlling for the replay mechanism itself. The full paired median budget was 53.85 ns per learner split [52.09, 69.17], versus a live increment of 81.01 ns [70.83, 91.13]. Hard values were 61.20 and 76.79 ns (Fig.~\ref{fig:cost}). On golf-ball full, the budget was 291 ns and the increment 106 ns. The live decision was affordable on that scene.
+
+The Xeon teacher-tape budgets were 77.11 ns full and 83.42 ns hard. Its full paired learner-minus-teacher-tape contrast was 112.26 ns per teacher split. Those comparisons involve different trajectories and a different split denominator. They cannot isolate feature extraction or classification. Separate median costs need not sum to the median of the paired sum.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\caption{TOI lead in fractions of a step (smaller is tighter). Full/hard quantiles use 3,453/339 exact contacts. Earlier counts full exact contacts with $>10^{-6}$ extra lead over default.}
+\label{tab:quality}\input{assets/toi-quality.tex}\end{table}
+\subsection{Contact correctness and output quality}
+All four observed policies missed zero of 3,469 labeled positives and returned zero hits on 2,004 certified-separated negatives. All such certified negatives are from golf-ball. Its 16 positives provide Boolean reference only. The other 3,453 positives have earliest-contact enclosures $[t^-_*,t^+_*]$. We classify $\hat t>t^+_*$ as late and $t^-_*<\hat t\le t^+_*$ as indeterminate. Neither occurred. Lead is $t^-_*-\hat t$ in units of the step. We compare rational reference endpoints with the exact value of the returned binary64 time.
+
+Of 2,675 contact-label negatives, the learner returned 596 candidates and default returned 643. Finite spatial tolerance permits such candidates. The pooled 95th percentile of lead improved slightly, meeting the quality gate, while the hard-set percentile worsened (Table~\ref{tab:quality}). There were 784 changed TOIs on shared hits. On 167 exact contacts the learned estimate was earlier by more than $10^{-6}$ of a step. On 379 it was later by more than the same threshold and remained conservative against the enclosure. This comparison uses a time fraction, whereas the solver tolerance is a spatial distance. The largest additional lead was 0.020508 and the largest absolute learned lead was 0.968470. Changing the split axis can change the first accepted conservative box even with identical tolerances and termination code.
+
+\section{Interpretation and limitations}
+A replay is a measurement of the same path under a different decision mechanism. The tape reader still fetches a stored choice, and replacing it can affect caching and dispatch in the surrounding solver. The measured increment is the cost of that replacement on the specified CPU and workload. It is inappropriate to quote it as isolated tree inference latency. Equally, agreement at visited states weights long trajectories heavily; a high agreement rate need not protect the few expensive choices or preserve the first accepted time box.
+
+Three previously examined test scenes and two CPU environments constrain the inference. Technical timing repeats and millions of states do not enlarge the number of scenes. The numerical results concern guarded vertex--face queries with zero minimum separation. The earlier rational implementation ignores minimum separation and cannot serve as a general separation oracle. On validation, exact initial-contact checks recover 23 cloth-funnel contacts lost by the root decoder. With 524 exact validation contacts, all finalists returned zero for those 23. We have no simulation-wide timing.
+
+\section{Conclusion}
+The learned policy removes substantial traversal work. Its live decisions cost more time than the work they save across the pooled workloads. Golf-ball gives a reproducible reversal. Matched learner replay makes both outcomes interpretable without presuming a universal cost per box. A deployment claim would need evidence on the target query mixture, the elapsed time of the live policy and the quality of its returned contacts.
+
+
+\section*{Acknowledgment}
+Anthropic Claude Code assisted with the learned-policy implementation, training and benchmark analysis reported in Sections III--V. Claude supplied literature candidates and draft passages for Sections I--II. OpenAI ChatGPT suggested the RLT comparison in Section II. OpenAI Codex assisted with implementation and independent checks of the frozen results, replay analysis, and preparation of tables and figures in Sections III--VI. It also verified references, revised the manuscript text and typeset the paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

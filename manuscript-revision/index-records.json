@@ -1,0 +1,142 @@
+[
+  {
+    "doi": "10.1145/3460775",
+    "orcid": "0000-0002-2027-870X",
+    "source": "Scopus - Elsevier",
+    "title": "A Large-scale Benchmark and an Inclusion-based Algorithm for Continuous Collision Detection",
+    "put_code": 114528182,
+    "ids": [
+      [
+        "doi",
+        "10.1145/3460775"
+      ],
+      [
+        "eid",
+        "2-s2.0-85123733819"
+      ]
+    ],
+    "public_record": "https://pub.orcid.org/v3.0/0000-0002-2027-870X/work/114528182"
+  },
+  {
+    "doi": "10.1145/3460775",
+    "orcid": "0000-0002-2027-870X",
+    "source": "Web of Science Researcher Profile Sync",
+    "title": "A Large-scale Benchmark and an Inclusion-based Algorithm for Continuous Collision Detection",
+    "put_code": 138476076,
+    "ids": [
+      [
+        "doi",
+        "10.1145/3460775"
+      ],
+      [
+        "wosuid",
+        "WOS:000752079300005"
+      ]
+    ],
+    "public_record": "https://pub.orcid.org/v3.0/0000-0002-2027-870X/work/138476076"
+  },
+  {
+    "key": "khalil",
+    "title": "Learning to branch in mixed integer programming",
+    "orcid": "0000-0003-0842-9533",
+    "put_code": 54199444,
+    "source": "Scopus - Elsevier",
+    "ids": [
+      [
+        "eid",
+        "2-s2.0-85007165402"
+      ]
+    ],
+    "public_record": "https://pub.orcid.org/v3.0/0000-0003-0842-9533/work/54199444"
+  },
+  {
+    "doi": "10.1609/aaai.v30i1.10080",
+    "orcid": "0000-0002-6784-473X",
+    "source": "Bistra Dilkina",
+    "title": "Learning to Branch in Mixed Integer Programming",
+    "put_code": 207297566,
+    "ids": [
+      [
+        "doi",
+        "10.1609/aaai.v30i1.10080"
+      ],
+      [
+        "eid",
+        "2-s2.0-85007165402"
+      ]
+    ],
+    "public_record": "https://pub.orcid.org/v3.0/0000-0002-6784-473X/work/207297566"
+  },
+  {
+    "doi": "10.1287/ijoc.2016.0723",
+    "orcid": "0000-0001-6649-2405",
+    "source": "Scopus - Elsevier",
+    "title": "A machine learning-based approximation of strong branching",
+    "put_code": 135724192,
+    "ids": [
+      [
+        "doi",
+        "10.1287/ijoc.2016.0723"
+      ],
+      [
+        "eid",
+        "2-s2.0-85011320141"
+      ]
+    ],
+    "public_record": "https://pub.orcid.org/v3.0/0000-0001-6649-2405/work/135724192"
+  },
+  {
+    "doi": "10.1016/j.orl.2004.04.002",
+    "orcid": "0000-0002-1967-0077",
+    "source": "Scopus - Elsevier",
+    "title": "Branching rules revisited",
+    "put_code": 40443647,
+    "ids": [
+      [
+        "doi",
+        "10.1016/j.orl.2004.04.002"
+      ],
+      [
+        "eid",
+        "2-s2.0-4544306036"
+      ]
+    ],
+    "public_record": "https://pub.orcid.org/v3.0/0000-0002-1967-0077/work/40443647"
+  },
+  {
+    "doi": "10.1287/ijoc.2022.0090",
+    "orcid": "0000-0001-5276-2320",
+    "source": "Scopus - Elsevier",
+    "title": "Learning for Spatial Branching: An Algorithm Selection Approach",
+    "put_code": 174104946,
+    "ids": [
+      [
+        "doi",
+        "10.1287/ijoc.2022.0090"
+      ],
+      [
+        "eid",
+        "2-s2.0-85175326275"
+      ]
+    ],
+    "public_record": "https://pub.orcid.org/v3.0/0000-0001-5276-2320/work/174104946"
+  },
+  {
+    "doi": "10.1287/ijoc.2022.0090",
+    "orcid": "0000-0001-5276-2320",
+    "source": "Web of Science Researcher Profile Sync",
+    "title": "Learning for Spatial Branching: An Algorithm Selection Approach",
+    "put_code": 174106715,
+    "ids": [
+      [
+        "doi",
+        "10.1287/IJOC.2022.0090"
+      ],
+      [
+        "wosuid",
+        "WOS:000992613300001"
+      ]
+    ],
+    "public_record": "https://pub.orcid.org/v3.0/0000-0001-5276-2320/work/174106715"
+  }
+]
