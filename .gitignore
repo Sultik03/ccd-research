@@ -1,0 +1,11 @@
+# Local Python and native build outputs
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+build/
+CMakeFiles/
+CMakeCache.txt
+
+# Local editor and OS files
+.DS_Store
