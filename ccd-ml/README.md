@@ -1,5 +1,7 @@
 # Cost-sensitive subdivision in conservative continuous collision detection
 
+> Archive note: this GitHub export is not the full ZIP described below. The raw cohort, packed inputs, and some build dependencies are absent. Start with the [root README](../README.md) and [data access notes](../DATA_ACCESS.md). Use `python3 verify_export.py` from the repository root to inspect the saved export. The historical commands below require restoration of the original workspace.
+
 Start with `feasibility.pdf`. Its recommendation is NO-GO for a learned runtime-speedup claim under the tested configuration. Read `PROTOCOL.md` for the main design and the separately registered all-depth and strategy-selector extensions. See `reports/04_dataset_audit.md`, `05_optimization_headroom.md` and `06_machine_learning_results.md` inside the reports directory.
 
 ## Verify and reproduce
