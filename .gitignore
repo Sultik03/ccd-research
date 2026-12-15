@@ -1,0 +1,10 @@
+# Local Python and editor artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+
+# Local build outputs from the existing phase scripts
+/ccd-ml/build/
+/ccd-p2/build/
+/ccd-selection/build/
