@@ -1,29 +1,42 @@
-# Conservative continuous collision detection research
+# Continuous collision detection
 
-**Resume from the completed Phases 4–6.** The fitted models and measured timings did not support deploying a learned axis policy for a solver speedup on the held-out workloads. Read the [combined feasibility report](reports/phases-4-6.md) or [PDF](ccd-ml/feasibility.pdf).
+This repository contains experiments on subdivision policies for the Tight Inclusion vertex-face CCD solver. The goal was to reduce solver runtime by selecting the next subdivision axis (t, u or v), without changing the collision predicate or stopping rules.
 
-| Need | Location |
-|---|---|
-| Trained parameters and validation selections | [Models](ccd-ml/models/) |
-| Raw timings, query outputs, intervention costs, native inference overhead and accuracy tables | [ML results](ccd-ml/results/) |
-| Frozen train/validation/test membership, geometry hashes, sample masks and hard deciles | [Split IDs](ccd-ml/data/splits.csv.gz) |
-| Native C++ and Python training, selection and benchmark scripts | [C++](ccd-ml/src/) · [Python and build scripts](ccd-ml/scripts/) · [Generated native code](ccd-ml/generated/) |
-| Experimental configuration, dependencies and host | [Protocol](ccd-ml/PROTOCOL.md) · [Python versions](ccd-ml/requirements.txt) · [Environment](ccd-ml/provenance.json) |
-| Guarded numerical configuration and classical baselines | [Phase 2–3 reports](ccd-p2/reports/) · [Measurements](ccd-p2/results/) |
-| Original feasibility benchmarks, numerical review and verification | [Pilot](kit/) · [Phase 1](ccd-final/checkpoint/) · [Independent review](independent-review/) · [Traversal selection](ccd-selection/) |
-| Dataset sources, omitted input hashes, upstream attribution and export scope | [Data access](DATA_ACCESS.md) · [Input checksums](upstream-input-checksums.json) |
+The tested learned policies did not demonstrate a reliable speedup. The early decision tree achieved a median runtime ratio of 0.993 on the full test workload and 0.987 on hard queries, relative to the matched default. Neither result meets the 10% hard-query improvement target. See the [experiment report](reports/phases-4-6.md) for paired timings, output quality and limitations.
 
-## Open in Claude Code
+## Start here
 
-With GitHub read access, clone normally and open the extracted working tree with Claude Code.
+| File or directory | Contents |
+| --- | --- |
+| [reports/phases-4-6.md](reports/phases-4-6.md) | Main findings and limitations |
+| [ccd-p2/reports/02_numerical_correctness_audit.md](ccd-p2/reports/02_numerical_correctness_audit.md) | Numerical assumptions and error bounds |
+| [ccd-p2/reports/03_mathematical_baselines.md](ccd-p2/reports/03_mathematical_baselines.md) | Classical subdivision rules |
+| [ccd-ml/PROTOCOL.md](ccd-ml/PROTOCOL.md) | Dataset partition, training and evaluation |
+| [ccd-ml/scripts/fit.py](ccd-ml/scripts/fit.py) | Ridge and decision-tree training |
+| [ccd-ml/src/learning.hpp](ccd-ml/src/learning.hpp) | Feature extraction and native model inference |
+| [ccd-ml/src/experiment.cpp](ccd-ml/src/experiment.cpp) | Solver calls, counterfactual labels and timing |
+| [ccd-ml/results/](ccd-ml/results/) | Saved measurements and evaluation tables |
+| [ccd-ml/models/](ccd-ml/models/) | Fitted models |
+| [third_party/Tight-Inclusion/](third_party/Tight-Inclusion/) | Pinned upstream solver |
+
+The pilot, earlier reproduction work and audits are in `kit/`, `ccd-final/`, `independent-review/` and `ccd-selection/`.
+
+## Inspect the saved results
 
 ```bash
-gh repo clone Sultik03/ccd-research
+git clone https://github.com/Sultik03/ccd-research.git
 cd ccd-research
 python3 verify_export.py
-claude
 ```
 
-The verification command uses only Python's standard library and reads the saved files. It checks SHA-256, frozen split membership, model artifacts and the saved timing panels. It does not run a solver or train a model. The repo uses ordinary Git throughout.
+The verifier uses the Python standard library. It checks recorded file hashes, split membership, model artifacts and timing-round completeness. It does not rerun or certify the experiments.
 
-Archived phase guides describe the original full-data workspace used to run the experiments. For an independent rerun, obtain the appropriate original inputs and restore the layouts described in [DATA_ACCESS.md](DATA_ACCESS.md). Existing CSVs and model parameters are ready for analysis immediately.
+The exported split contains 19,233 queries: 10,240 training, 2,849 validation and 6,144 test. Hard queries are the most expensive baseline decile within each scene. The primary runtime table is [runtime-summary.csv](ccd-ml/results/runtime-summary.csv); the corresponding output-quality table is [quality-summary.csv](ccd-ml/results/quality-summary.csv).
+
+## Reproduction and data access
+
+This is a partial-data research archive. The original coordinate matrices, per-query reference data and some build inputs are not included. Historical reproduction guides refer to the original workspace and cannot be run as written on a fresh clone. See [DATA_ACCESS.md](DATA_ACCESS.md) for source links, input checksums and restoration notes.
+
+The experiments use guarded binary64 arithmetic, a distance tolerance of 1e-6 and zero minimum separation. Results are limited to the tested vertex-face workloads and host. They do not establish a general collision-safety guarantee or a simulation-wide speedup.
+
+Upstream attribution and historical research records are retained in their original locations.
