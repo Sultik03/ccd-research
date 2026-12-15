@@ -6,6 +6,8 @@ The tested learned policies did not demonstrate a reliable speedup. The early de
 
 ## Start here
 
+For review, begin with the [reviewer guide](REVIEW.md). It maps the paper's claims to the archived evidence and explains what can be checked without the omitted inputs.
+
 | File or directory | Contents |
 | --- | --- |
 | [reports/phases-4-6.md](reports/phases-4-6.md) | Main findings and limitations |
@@ -27,9 +29,10 @@ The pilot, earlier reproduction work and audits are in `kit/`, `ccd-final/`, `in
 git clone https://github.com/Sultik03/ccd-research.git
 cd ccd-research
 python3 verify_export.py
+python3 review/check_runtime.py
 ```
 
-The verifier uses the Python standard library. It checks recorded file hashes, split membership, model artifacts and timing-round completeness. It does not rerun or certify the experiments.
+The verifier uses the Python standard library. It checks recorded file hashes, split membership, model artifacts and timing-round completeness. The runtime checker independently recalculates the saved summary from the raw timing tables. Neither command reruns or certifies the original solver experiments.
 
 The exported split contains 19,233 queries: 10,240 training, 2,849 validation and 6,144 test. Hard queries are the most expensive baseline decile within each scene. The primary runtime table is [runtime-summary.csv](ccd-ml/results/runtime-summary.csv); the corresponding output-quality table is [quality-summary.csv](ccd-ml/results/quality-summary.csv).
 

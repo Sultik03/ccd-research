@@ -1,0 +1,15 @@
+# Local Python and native build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+ccd-env/
+build/
+.pytest_cache/
+.DS_Store
+
+# Restored inputs omitted from the research export
+/archives/
+/ccd-p2/data/input.bin
+/ccd-p2/data/metadata.csv
+/ccd-ml/data/cohort.csv.gz
+/ccd-ml/data/enrollment.csv.gz
