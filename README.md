@@ -1,42 +1,136 @@
-# Continuous collision detection
 
-This repository contains experiments on subdivision policies for the Tight Inclusion vertex-face CCD solver. The goal was to reduce solver runtime by selecting the next subdivision axis (t, u or v), without changing the collision predicate or stopping rules.
+# Runtime Costs of Learned Axis Selection in Conservative Vertex–Face Collision Detection
 
-The tested learned policies did not demonstrate a reliable speedup. The early decision tree achieved a median runtime ratio of 0.993 on the full test workload and 0.987 on hard queries, relative to the matched default. Neither result meets the 10% hard-query improvement target. See the [experiment report](reports/phases-4-6.md) for paired timings, output quality and limitations.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![C++](https://img.shields.io/badge/C++-17-00599C?logo=cplusplus&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Queries](https://img.shields.io/badge/Queries-19%2C233-blue)
 
-## Start here
+## Overview
 
-| File or directory | Contents |
-| --- | --- |
-| [reports/phases-4-6.md](reports/phases-4-6.md) | Main findings and limitations |
-| [ccd-p2/reports/02_numerical_correctness_audit.md](ccd-p2/reports/02_numerical_correctness_audit.md) | Numerical assumptions and error bounds |
-| [ccd-p2/reports/03_mathematical_baselines.md](ccd-p2/reports/03_mathematical_baselines.md) | Classical subdivision rules |
-| [ccd-ml/PROTOCOL.md](ccd-ml/PROTOCOL.md) | Dataset partition, training and evaluation |
-| [ccd-ml/scripts/fit.py](ccd-ml/scripts/fit.py) | Ridge and decision-tree training |
-| [ccd-ml/src/learning.hpp](ccd-ml/src/learning.hpp) | Feature extraction and native model inference |
-| [ccd-ml/src/experiment.cpp](ccd-ml/src/experiment.cpp) | Solver calls, counterfactual labels and timing |
-| [ccd-ml/results/](ccd-ml/results/) | Saved measurements and evaluation tables |
-| [ccd-ml/models/](ccd-ml/models/) | Fitted models |
-| [third_party/Tight-Inclusion/](third_party/Tight-Inclusion/) | Pinned upstream solver |
+This research investigates the application of learned subdivision policies to conservative vertex–face continuous collision detection (CCD).
 
-The pilot, earlier reproduction work and audits are in `kit/`, `ccd-final/`, `independent-review/` and `ccd-selection/`.
+The objective is to determine whether improved subdivision decisions can reduce the computational cost of the Tight Inclusion algorithm without changing its collision predicate or stopping rules.
 
-## Inspect the saved results
+## Methodology
+
+The study compares conventional subdivision policies with machine learning-based approaches:
+
+- Default axis selection
+- Maximum smear
+- Explicit lookahead
+- Analytical lookahead
+- Ridge regression
+- Decision trees
+- Behavioral cloning
+- Dataset aggregation (DAgger-style)
+
+The main learned models predict the relative computational cost of each eligible subdivision axis rather than directly predicting collision existence.
+
+```mermaid
+flowchart TD
+    A[CCD query] --> B[Interval box evaluation]
+    B --> C{Can the box be rejected?}
+    C -->|Yes| D[Discard box]
+    C -->|No| E{Stopping condition met?}
+    E -->|Yes| F[Handle according to solver rules]
+    E -->|No| G[Axis selection policy]
+    G --> H[Subdivide box]
+    H --> B
+```
+
+## Dataset
+
+The experimental dataset contains 19,233 vertex–face collision queries from 10 simulation scenes.
+
+| Partition | Queries | Scenes |
+|---|---:|---:|
+| Training | 10,240 | 5 |
+| Validation | 2,849 | 2 |
+| Testing | 6,144 | 3 |
+| Total | 19,233 | 10 |
+
+Hard queries are defined as the most computationally expensive baseline decile within each scene.
+
+## Experimental Results
+
+| Policy | Full runtime ratio | Hard-query runtime ratio |
+|---|---:|---:|
+| Matched default | 1.000 | 1.000 |
+| Maximum smear | 1.025 | 0.910 |
+| Explicit lookahead | 2.714 | 2.584 |
+| Analytical lookahead | 1.425 | 1.354 |
+| Early ridge regression | 1.006 | 0.993 |
+| Early decision tree | 0.993 | 0.987 |
+| All-depth ridge regression | 1.274 | 1.271 |
+| All-depth decision tree | 1.079 | 1.093 |
+| Strategy tree | 0.984 | 0.999 |
+
+Runtime ratios are relative to the matched default (B6), which preserves the original axis decisions through the experimental policy dispatch. Lower values indicate better runtime performance.
+
+![Runtime comparison](ccd-ml/figures/heldout-runtime.png)
+
+The evaluated learned policies did not demonstrate a reliable runtime improvement. None achieved the prespecified 10% hard-query improvement target.
+
+Detailed results are available in the [experimental report](reports/phases-4-6.md).
+
+## Repository Structure
+
+| Directory | Description |
+|---|---|
+| `ccd-ml/` | Machine learning experiments |
+| `ccd-p2/` | Numerical analysis and classical policies |
+| `ccd-final/` | Reproduction records |
+| `ccd-selection/` | Earlier selection experiments |
+| `independent-review/` | Numerical verification |
+| `kit/` | Initial experimental toolkit |
+| `reports/` | Research findings |
+| `third_party/` | External dependencies |
+
+### Main implementation files
+
+- [Classical subdivision policies](ccd-p2/src/policies.hpp)
+- [Feature extraction and model inference](ccd-ml/src/learning.hpp)
+- [Experimental framework](ccd-ml/src/experiment.cpp)
+- [Model training](ccd-ml/scripts/fit.py)
+- [Model evaluation](ccd-ml/scripts/evaluate.py)
+- [Experimental protocol](ccd-ml/PROTOCOL.md)
+
+## Reproducibility
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/Sultik03/ccd-research.git
 cd ccd-research
+```
+
+Verify the archived experimental evidence:
+
+```bash
 python3 verify_export.py
 ```
 
-The verifier uses the Python standard library. It checks recorded file hashes, split membership, model artifacts and timing-round completeness. It does not rerun or certify the experiments.
+This script verifies file checksums, dataset partitions, model artifacts and timing-round completeness. It does not independently rerun the experiments.
 
-The exported split contains 19,233 queries: 10,240 training, 2,849 validation and 6,144 test. Hard queries are the most expensive baseline decile within each scene. The primary runtime table is [runtime-summary.csv](ccd-ml/results/runtime-summary.csv); the corresponding output-quality table is [quality-summary.csv](ccd-ml/results/quality-summary.csv).
+Some original datasets and build dependencies are not included in this repository. See [DATA_ACCESS.md](DATA_ACCESS.md) for restoration instructions and source information.
 
-## Reproduction and data access
+## Limitations
 
-This is a partial-data research archive. The original coordinate matrices, per-query reference data and some build inputs are not included. Historical reproduction guides refer to the original workspace and cannot be run as written on a fresh clone. See [DATA_ACCESS.md](DATA_ACCESS.md) for source links, input checksums and restoration notes.
+- Experiments are restricted to vertex–face collision queries.
+- Runtime measurements were obtained on a single experimental host.
+- Empirical correctness results do not constitute a general mathematical safety guarantee.
+- Simulation-wide performance improvements remain unverified.
 
-The experiments use guarded binary64 arithmetic, a distance tolerance of 1e-6 and zero minimum separation. Results are limited to the tested vertex-face workloads and host. They do not establish a general collision-safety guarantee or a simulation-wide speedup.
+## References
 
-Upstream attribution and historical research records are retained in their original locations.
+- Wang et al. (2021). [A Large-scale Benchmark and an Inclusion-based Algorithm for Continuous Collision Detection](https://doi.org/10.1145/3460775).
+- [Tight Inclusion](https://github.com/Continuous-Collision-Detection/Tight-Inclusion).
+- [Scalable CCD Benchmark](https://continuous-collision-detection.github.io/scalable_ccd/).
+
+## License
+
+The project's original code is distributed under the [MIT License](LICENSE).
+
+Third-party software and datasets remain subject to their respective licenses and usage conditions.
+
